@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vraj Gandhi — AI/ML Engineer &amp; Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Vraj Gandhi is a BSc IT student at LJ University building AI-powered, full-stack applications with React, TypeScript, Node.js, Python and MongoDB. Projects, case studies, resume and contact."
+    />
+    <meta name="author" content="Vraj Gandhi" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vraj Gandhi" />
+    <meta property="og:title" content="Vraj Gandhi — AI/ML Engineer & Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Engineering intelligence. Building what's next. Projects, case studies and resume of Vraj Gandhi, BSc IT student at LJ University."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vraj Gandhi — AI/ML Engineer and Full Stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vraj Gandhi — AI/ML Engineer & Full Stack Developer" />
+    <meta name="twitter:description" content="Projects, case studies and resume of Vraj Gandhi." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vraj Gandhi",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/images/portrait-720.webp",
+        "jobTitle": "Aspiring AI/ML Engineer & Full Stack Developer",
+        "email": "mailto:vrajgandhi.tech@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "LJ University" },
+        "knowsAbout": ["Machine Learning", "Python", "React", "TypeScript", "Node.js", "Full Stack Development"],
+        "sameAs": [
+          "https://github.com/gandhivr",
+          "https://www.linkedin.com/in/vraj-gandhi-aiml-and-full-stack-developer"
+        ]
+      }
+    </script>
+    <script>
+      // Scroll-in animations hide their blocks only when JavaScript runs (styles: html.js),
+      // so without it the pre-rendered page shows everything.
+      document.documentElement.classList.add("js");
+
+      // Home sections far off screen are skipped by the browser (content-visibility: auto,
+      // .defer-render), but looping decorative animations inside them would still be updated
+      // every frame. Pause them while their section is skipped (CSS: [data-skipped]) and
+      // resume them when it comes near the screen. Inline so it sees the very first events.
+      // Animations a section creates while skipped start paused through CSS alone. Ones it
+      // already has are paused or resumed here; on page load that check waits until the
+      // browser is idle, since reading animations then would force an extra layout.
+      (function () {
+        var paused = new WeakSet();
+        var loaded = false;
+        function sync(el) {
+          var skipped = el.hasAttribute("data-skipped");
+          document.getAnimations().forEach(function (a) {
+            if (!a.effect || !el.contains(a.effect.target) || a.effect.getTiming().iterations !== Infinity) return;
+            if (skipped) {
+              a.pause();
+              paused.add(a);
+            } else if (paused.has(a)) {
+              a.play();
+              paused.delete(a);
+            }
+          });
+        }
+        document.addEventListener(
+          "contentvisibilityautostatechange",
+          function (e) {
+            e.target.toggleAttribute("data-skipped", e.skipped);
+            if (loaded) sync(e.target);
+          },
+          true
+        );
+        var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1500); };
+        addEventListener("load", function () {
+          idle(function () {
+            loaded = true;
+            document.querySelectorAll(".defer-render").forEach(sync);
+          }, { timeout: 4000 });
+        });
+      })();
+    </script>
+  </head>
+  <body class="grain">
+    <!-- Filled at build time with the pre-rendered page (scripts/prerender.mjs) -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
