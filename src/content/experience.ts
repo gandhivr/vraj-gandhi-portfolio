@@ -35,7 +35,7 @@ export const timeline: TimelineItem[] = [
     // TODO(vraj): replace it if you had an official job title.
     title: "Intern, Website Management & Admissions",
     org: "LJ University",
-    period: "Apr 2026 – Jul 2026",
+    period: "Apr 2026 – Aug 2026",
     location: "Ahmedabad",
     points: [
       "Contributed to website management for LJ University: website content updates and backend support.",
