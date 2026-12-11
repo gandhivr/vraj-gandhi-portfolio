@@ -78,8 +78,10 @@ export const skillGroups: SkillGroup[] = [
       { name: "Git" },
       { name: "GitHub" },
       { name: "VS Code" },
-      { name: "Postman" },
-      { name: "Docker", projects: ["tech-talk-mentor"] },
+      // Hidden for now at Vraj's request (11 Dec 2026). To show them again, remove the "//".
+      // Docker also appears in Tech Talk Mentor (projects.ts) and its GitHub card (github.ts): search for "Docker".
+      // { name: "Postman" },
+      // { name: "Docker", projects: ["tech-talk-mentor"] },
     ],
   },
 ];

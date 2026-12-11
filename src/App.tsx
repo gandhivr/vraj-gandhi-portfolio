@@ -3,7 +3,6 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { Nav } from "./components/layout/Nav";
 import { Footer } from "./components/layout/Footer";
 import { ScrollProgress } from "./components/layout/ScrollProgress";
-import { CursorGlow } from "./components/layout/CursorGlow";
 import { hashTarget, measureSectionsAbove, measureSectionsBeforeHashJumps } from "./lib/deferredSections";
 import { useViewTransitionLinks } from "./lib/viewTransitions";
 import Home from "./pages/Home";
@@ -57,7 +56,6 @@ export default function App() {
         Skip to content
       </a>
       <ScrollProgress />
-      <CursorGlow />
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Routes>

@@ -12,7 +12,7 @@ export const featuredRepos: FeaturedRepo[] = [
     repo: "Tech-Talk-Memtor-Main",
     description:
       "Tech Talk Mentor (team project, in development): AI-assisted interview evaluation. Records and transcribes answers and scores them with Gemini, OpenAI or Ollama, on a React front end and an Express + TypeScript API with PostgreSQL (Prisma), Redis and Socket.IO.",
-    tags: ["React", "Express", "PostgreSQL", "LLM APIs", "Docker"],
+    tags: ["React", "Express", "PostgreSQL", "LLM APIs"], // "Docker" hidden for now (11 Dec 2026)
   },
   {
     repo: "StockVerse-AI",

@@ -509,9 +509,10 @@ export const projects: Project[] = [
       { group: "Backend", items: ["Node.js", "Express", "TypeScript", "Socket.IO", "JWT auth"] },
       { group: "Data", items: ["PostgreSQL (Prisma)", "Redis"] },
       { group: "AI", items: ["Gemini / OpenAI / Ollama", "Whisper transcription", "PDF resume parsing"] },
-      { group: "Tooling", items: ["Docker", "Jest", "Swagger"] },
+      // Docker hidden for now at Vraj's request (11 Dec 2026): add "Docker" back to Tooling and tags when ready.
+      { group: "Tooling", items: ["Jest", "Swagger"] },
     ],
-    tags: ["React", "Express", "PostgreSQL", "LLM APIs", "Docker"],
+    tags: ["React", "Express", "PostgreSQL", "LLM APIs"],
     links: {
       github: "https://github.com/gandhivr/Tech-Talk-Memtor-Main",
       extra: [{ label: "Related project: Smart Interview Platform", href: "/work/smart-interview-platform" }],
@@ -578,7 +579,8 @@ export const projects: Project[] = [
           title: "Typed, documented API",
           detail: "The Express server is written in TypeScript, documents its endpoints with Swagger and includes Jest test files.",
         },
-        { title: "Containerised backend", detail: "A Dockerfile and docker-compose setup run the API and its services." },
+        // Hidden with Docker for now (11 Dec 2026); restore when Docker is shown again:
+        // { title: "Containerised backend", detail: "A Dockerfile and docker-compose setup run the API and its services." },
       ],
       // TODO(vraj): add a challenge you faced and how you solved it.
       challenges: [],
