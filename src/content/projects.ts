@@ -111,7 +111,7 @@ export const projects: Project[] = [
       // TODO(vraj): optional — name specific features you built (e.g. a dashboard or flow) to make this more concrete.
       contribution: [
         "Working as a full-stack developer in the team building the platform.",
-        "Helping develop the platform and its application workflows — React and TypeScript on the front end, Node.js, Express and Socket.IO on the back end, MongoDB for data and Leaflet for maps.",
+        "Helping develop the platform and its application workflows, with React and TypeScript on the front end, Node.js, Express and Socket.IO on the back end, MongoDB for data and Leaflet for maps.",
         "Discussing the project with the university Director as it is developed for LJ University.",
       ],
       decisions: [
@@ -146,8 +146,8 @@ export const projects: Project[] = [
         "Publish the source code so reviewers can read the matching logic.",
       ],
       sources: [
-        { label: "Live app — greenride-ai.vercel.app", href: "https://greenride-ai.vercel.app" },
-        { label: "API health check — greenride-ai.onrender.com/health", href: "https://greenride-ai.onrender.com/health" },
+        { label: "Live app: greenride-ai.vercel.app", href: "https://greenride-ai.vercel.app" },
+        { label: "API health check: greenride-ai.onrender.com/health", href: "https://greenride-ai.onrender.com/health" },
       ],
     },
   },
@@ -159,13 +159,13 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     title: "Agro AI Assistant",
-    tagline: "An agriculture AI platform: leaf-disease prediction, onion grading with price estimates and crop advice — in English, Hindi and Gujarati.",
+    tagline: "An agriculture AI platform: leaf-disease prediction, onion grading with price estimates and crop advice, in English, Hindi and Gujarati.",
     summary:
-      "I developed the complete project on my own — from selecting datasets and training the models to building and deploying the app — and presented it at HackTheSpring '26, GEC Gandhinagar. It predicts leaf disease from a photo, grades onions and estimates their market price, recommends crops, and keeps farm records, mandi prices and government schemes in one place. Live as Khetastra AI.",
+      "I developed the complete project on my own, from selecting datasets and training the models to building and deploying the app, and presented it at HackTheSpring '26, GEC Gandhinagar. It predicts leaf disease from a photo, grades onions and estimates their market price, recommends crops, and keeps farm records, mandi prices and government schemes in one place. Live as Khetastra AI.",
     status: { label: "Live", tone: "live" },
     stage: "completed",
     context: "Solo project · HackTheSpring '26",
-    role: "Sole developer — datasets, model training, app and deployment",
+    role: "Sole developer (datasets, model training, app and deployment)",
     year: "2026",
     // ML details below are documented in the live API's public OpenAPI descriptions.
     stack: [
@@ -195,9 +195,9 @@ export const projects: Project[] = [
     },
     caseStudy: {
       overview:
-        "Agro AI Assistant is an agriculture-focused AI platform for farmers. I developed the complete project individually — dataset selection, model training, the front end, the API and deployment — and presented it at HackTheSpring '26 (Hack.X) at Government Engineering College, Gandhinagar. It is deployed as Khetastra AI and combines leaf-disease prediction, onion grading with price estimates and crop recommendations with farm records and market and weather information.",
+        "Agro AI Assistant is an agriculture-focused AI platform for farmers. I developed the complete project individually (dataset selection, model training, the front end, the API and deployment) and presented it at HackTheSpring '26 (Hack.X) at Government Engineering College, Gandhinagar. It is deployed as Khetastra AI and combines leaf-disease prediction, onion grading with price estimates and crop recommendations with farm records and market and weather information.",
       problem:
-        "Farmers often need quick answers — is this leaf diseased, which crop suits my soil, what is the mandi price today — but advice and information are spread across many places, and rarely in their own language.",
+        "Farmers often need quick answers. Is this leaf diseased? Which crop suits my soil? What is the mandi price today? But advice and information are spread across many places, and rarely in their own language.",
       solution:
         "One app with a single login: image-based disease detection and onion grading, crop recommendations from soil and climate inputs, farm and task tracking, mandi prices, weather and government schemes, with the interface available in English, Hindi and Gujarati.",
       features: [
@@ -277,7 +277,7 @@ export const projects: Project[] = [
       // TODO(vraj): add 1–2 challenges you faced building it and how you solved them.
       challenges: [],
       gallery: [],
-      future: ["Publish the model details — datasets and evaluation results — so the AI features can be independently verified."],
+      future: ["Publish the model details (datasets and evaluation results) so the AI features can be independently verified."],
       sources: [
         { label: "Live app", href: "https://agro-ai-assistant-t4f0.onrender.com/" },
         { label: "Public API documentation", href: "https://agro-ai-backend-ln82.onrender.com/docs" },
@@ -292,13 +292,13 @@ export const projects: Project[] = [
     featured: false,
     order: 6,
     title: "Inventory Management System",
-    tagline: "ProStock — a role-based inventory and ordering platform in PHP and MySQL.",
+    tagline: "ProStock, a role-based inventory and ordering platform in PHP and MySQL.",
     summary:
       "Admins, suppliers and buyers in one system: suppliers manage products and stock, buyers order through a cart and checkout, and admins get analytics, low-stock alerts and exportable reports. I built the Admin and Supplier modules.",
     status: { label: "Source on GitHub", tone: "source" },
     stage: "completed",
     context: "Team project",
-    role: "Full-stack module developer — Admin & Supplier management",
+    role: "Full-stack module developer (Admin & Supplier management)",
     year: "2025",
     stack: [
       { group: "Backend", items: ["PHP (no framework)", "PDO", "Sessions"] },
@@ -316,7 +316,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       overview:
-        "ProStock is a complete inventory and ordering web application built as a team project. It connects three kinds of users — admins, suppliers and buyers — each with their own dashboard and permissions. My part was the Admin and Supplier modules, front end and back end.",
+        "ProStock is a complete inventory and ordering web application built as a team project. It connects three kinds of users (admins, suppliers and buyers), each with their own dashboard and permissions. My part was the Admin and Supplier modules, front end and back end.",
       problem:
         "A small business that buys from suppliers and sells to customers has to keep stock, orders and reports in sync. Done by hand, stock counts drift and nobody notices low inventory until it runs out.",
       solution:
@@ -388,8 +388,8 @@ export const projects: Project[] = [
         },
       ],
       gallery: [],
-      future: ["Redeploy the live demo — the InfinityFree site is currently offline.", "Generate PDF reports on the server instead of through the browser's print dialog."],
-      sources: [{ label: "GitHub repository — Inventory-Management-V1", href: "https://github.com/gandhivr/Inventory-Management-V1" }],
+      future: ["Redeploy the live demo, since the InfinityFree site is currently offline.", "Generate PDF reports on the server instead of through the browser's print dialog."],
+      sources: [{ label: "GitHub repository: Inventory-Management-V1", href: "https://github.com/gandhivr/Inventory-Management-V1" }],
     },
   },
 
@@ -402,13 +402,13 @@ export const projects: Project[] = [
     title: "Smart Interview Platform",
     tagline: "A completed interview platform: choose the right interview, then take it as a timed session.",
     summary:
-      "A completed project built with Next.js. I developed the workflows that help users choose the right interview — technical, behavioural or HR, at easy, medium or hard difficulty — and take it as a timed session. Dashboard, analytics and report screens complete the app, which runs on typed mock data with no backend.",
+      "A completed project built with Next.js. I developed the workflows that help users choose the right interview (technical, behavioural or HR, at easy, medium or hard difficulty) and take it as a timed session. Dashboard, analytics and report screens complete the app, which runs on typed mock data with no backend.",
     status: { label: "Completed", tone: "source" },
     stage: "completed",
     context: "Front-end prototype",
     // The public repository has no ML code (scores are placeholders). TODO(vraj): push the ML
     // part if it exists elsewhere, then describe it here.
-    role: "Interview workflows — choosing an interview and taking timed sessions",
+    role: "Interview workflows (choosing an interview and taking timed sessions)",
     year: "2026",
     stack: [
       { group: "Framework", items: ["Next.js 16", "React 19", "TypeScript"] },
@@ -430,7 +430,7 @@ export const projects: Project[] = [
         "This version shapes the whole user journey in the browser: sign up, choose an interview type and difficulty, answer timed questions, then review progress charts and reports. All data comes from a single mock-data module.",
       features: [
         { title: "Landing page", detail: "Features, how-it-works, pricing, testimonials and FAQ sections, with sample content." },
-        { title: "Account screens", detail: "Login, sign-up and forgot-password pages — interface only, with no authentication backend." },
+        { title: "Account screens", detail: "Login, sign-up and forgot-password pages. Interface only, with no authentication backend." },
         { title: "Dashboard", detail: "Recent interviews, skill scores and a progress line chart, drawn from mock data." },
         {
           title: "Timed interview sessions",
@@ -463,7 +463,7 @@ export const projects: Project[] = [
             nodes: [{ label: "mockData.ts", detail: "Users · interviews · scores · reports" }],
           },
         ],
-        links: ["Components", "Imports — no API calls"],
+        links: ["Components", "Imports, no API calls"],
         caption: "Everything runs in the browser; there is no server or database in this version.",
       },
       contribution: [
@@ -485,7 +485,7 @@ export const projects: Project[] = [
       ],
       gallery: [],
       future: ["Add a backend and database, and replace the placeholder score with real answer evaluation."],
-      sources: [{ label: "GitHub repository — Smart-Interview-Plateform", href: "https://github.com/gandhivr/Smart-Interview-Plateform" }],
+      sources: [{ label: "GitHub repository: Smart-Interview-Plateform", href: "https://github.com/gandhivr/Smart-Interview-Plateform" }],
     },
   },
 
@@ -586,7 +586,7 @@ export const projects: Project[] = [
       challenges: [],
       gallery: [],
       future: ["Deploy a public demo."],
-      sources: [{ label: "GitHub repository — Tech-Talk-Memtor-Main", href: "https://github.com/gandhivr/Tech-Talk-Memtor-Main" }],
+      sources: [{ label: "GitHub repository: Tech-Talk-Memtor-Main", href: "https://github.com/gandhivr/Tech-Talk-Memtor-Main" }],
     },
   },
 
@@ -608,7 +608,7 @@ export const projects: Project[] = [
     status: { label: "In development", tone: "progress" },
     stage: "ongoing",
     context: "Solo project",
-    role: "Sole developer — front end, API and database",
+    role: "Sole developer (front end, API and database)",
     stack: [
       { group: "Frontend", items: ["React", "Tailwind CSS", "Recharts"] },
       { group: "Backend", items: ["Node.js", "Express", "REST API (/api/v1)", "Cookie sessions · scrypt"] },

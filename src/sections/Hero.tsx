@@ -26,11 +26,8 @@ export function Hero() {
         {/* ── Text ─────────────────────────────────────── */}
         <div className="relative z-10 lg:col-span-6 lg:py-10">
           <p className="rise-in eyebrow flex flex-wrap items-center gap-x-3 gap-y-1" style={at(0)}>
-            {profile.availability ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-signal-400/25 px-2.5 py-1 text-signal-400">
-                <span className="size-1.5 rounded-full bg-signal-400" /> {profile.availability}
-              </span>
-            ) : null}
+            {profile.availability ? <span className="text-signal-400">{profile.availability}</span> : null}
+            {profile.availability ? <span aria-hidden="true" className="text-steel-600">·</span> : null}
             <span>BSc IT · LJ University · Ahmedabad</span>
           </p>
 
@@ -41,15 +38,8 @@ export function Hero() {
             <HeroName name={profile.name} />
           </h1>
 
-          <p aria-hidden="true" style={at(120)} className="rise-in mt-6 flex flex-col gap-1 font-mono text-[0.8rem] uppercase tracking-[0.22em] text-steel-200 sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
-            <span>
-              <span className="mr-2 text-volt-300">/</span>
-              {profile.roles[0]}
-            </span>
-            <span>
-              <span className="mr-2 text-iris-400">/</span>
-              {profile.roles[1]}
-            </span>
+          <p aria-hidden="true" style={at(120)} className="rise-in mt-6 text-lg text-steel-200 sm:text-xl">
+            {profile.roles.join(" & ")}
           </p>
 
           <p style={at(200)} className="rise-in-solid mt-8 max-w-xl font-display text-2xl font-medium leading-tight tracking-tight text-steel-50 sm:text-3xl">
@@ -109,7 +99,7 @@ function SkillsRibbon() {
   const line = skillGroups.flatMap((g) => g.skills.map((s) => s.name)).join("   ·   ") + "   ·   ";
   return (
     <div aria-hidden="true" className="marquee container-x mt-2 overflow-hidden py-4">
-      <p className="marquee-track whitespace-pre font-mono text-[0.7rem] uppercase tracking-[0.2em] text-steel-400">
+      <p className="marquee-track whitespace-pre text-sm text-steel-400">
         <span>{line}</span>
         <span>{line}</span>
       </p>
@@ -150,7 +140,7 @@ function HeroName({ name }: { name: string }) {
 function StackLegend({ active, onHover, onSelect }: { active: number | null; onHover: (i: number | null) => void; onSelect: (i: number) => void }) {
   return (
     <div className="relative z-10 mx-auto max-w-xl">
-      <p className="eyebrow mb-2 text-[0.62rem]">The stack · select a layer</p>
+      <p className="eyebrow mb-2">The stack · select a layer</p>
       <ul className="grid grid-cols-2 gap-1.5">
         {STACK_LAYERS.map((layer, i) => (
           <li key={layer.id}>
@@ -166,10 +156,9 @@ function StackLegend({ active, onHover, onSelect }: { active: number | null; onH
               } backdrop-blur-sm`}
               aria-label={`${layer.label} layer: ${layer.detail}. Show related skills.`}
             >
-              <span className="font-mono text-[0.62rem] text-volt-300">{String(i + 1).padStart(2, "0")}</span>
               <span className="min-w-0">
                 <span className="block text-[0.8rem] font-medium text-steel-100">{layer.label}</span>
-                <span className="block truncate font-mono text-[0.62rem] text-steel-400">{layer.detail}</span>
+                <span className="block truncate text-[0.7rem] text-steel-400">{layer.detail}</span>
               </span>
             </button>
           </li>
@@ -234,7 +223,7 @@ function AtAGlance() {
       <dl className="grid border-y hairline sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item, i) => (
           <div key={item.label} className={`hairline py-5 pr-5 ${cell[i]}`}>
-            <dt className="eyebrow text-[0.62rem]">{item.label}</dt>
+            <dt className="eyebrow">{item.label}</dt>
             <dd className="mt-2 text-sm leading-snug text-steel-100">{item.value}</dd>
           </div>
         ))}

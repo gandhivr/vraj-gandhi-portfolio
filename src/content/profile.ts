@@ -51,7 +51,7 @@ export const profile = {
 export const about = {
   heading: "Software that solves a specific problem for specific people.",
   paragraphs: [
-    "I'm Vraj, a BSc IT student at LJ University in Ahmedabad. I like starting from a real situation — students commuting to campus alone, farmers who need quick crop advice, a small business tracking stock and orders — and building the software that makes it easier.",
+    "I'm Vraj, a BSc IT student at LJ University in Ahmedabad. I like starting from a real situation, like students commuting to campus alone, farmers who need quick crop advice or a small business tracking stock and orders, and building the software that makes it easier.",
     "Most of my work so far is full-stack: React and TypeScript on the front end; Node.js, Express and PHP on the back end; MongoDB, MySQL and PostgreSQL for data. On Agro AI Assistant, which I built on my own, I also selected the datasets and trained the models for leaf-disease prediction and onion grading.",
     "I'm now going deeper into machine learning with Python, NumPy, Pandas and scikit-learn, and learning how to take a model from a notebook to a reliable API. My goal is to grow into an AI/ML engineer who can also build and ship the product around the model.",
   ],

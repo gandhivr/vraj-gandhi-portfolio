@@ -12,7 +12,6 @@ import { Icon } from "../components/ui/Icon";
 import { ProjectVisual } from "../components/project/ProjectVisual";
 import { ArchitectureDiagram } from "../components/project/ArchitectureDiagram";
 import { BrowserFrame } from "../components/project/BrowserFrame";
-import { pad2 } from "../lib/format";
 import NotFound from "./NotFound";
 
 interface Block {
@@ -48,7 +47,7 @@ function buildBlocks(p: Project): Block[] {
           )}
           {cs.planned && cs.planned.length > 0 && (
             <div className="mt-8">
-              <p className="eyebrow mb-3 text-[0.62rem]">Planned — not built yet</p>
+              <p className="eyebrow mb-3">Planned, not built yet</p>
               <ul className="flex flex-wrap gap-2">
                 {cs.planned.map((x) => (
                   <li key={x}>
@@ -89,7 +88,7 @@ function buildBlocks(p: Project): Block[] {
         <dl className="grid border-t hairline sm:grid-cols-2">
           {p.stack.map((g) => (
             <div key={g.group} className="border-b hairline py-4 sm:pr-8">
-              <dt className="eyebrow text-[0.62rem]">{g.group}</dt>
+              <dt className="eyebrow">{g.group}</dt>
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {g.items.map((i) => (
                   <Tag key={i}>{i}</Tag>
@@ -123,10 +122,9 @@ function buildBlocks(p: Project): Block[] {
       title: "Key technical decisions",
       body: (
         <ol className="space-y-6">
-          {cs.decisions.map((d, i) => (
+          {cs.decisions.map((d) => (
             <li key={d.title} className="grid gap-2 sm:grid-cols-12 sm:gap-6">
-              <span className="font-mono text-xs text-volt-300 sm:col-span-1 sm:pt-1">{pad2(i + 1)}</span>
-              <div className="sm:col-span-11">
+              <div className="sm:col-span-12">
                 <p className="font-display text-lg font-medium text-steel-50">{d.title}</p>
                 <p className="mt-1.5 max-w-3xl leading-relaxed text-steel-400">{d.detail}</p>
               </div>
@@ -145,11 +143,11 @@ function buildBlocks(p: Project): Block[] {
           {cs.challenges.map((c) => (
             <div key={c.challenge} className="grid overflow-hidden rounded-2xl border hairline md:grid-cols-2">
               <div className="border-b hairline bg-white/[0.015] p-5 md:border-b-0 md:border-r">
-                <p className="eyebrow mb-2 text-[0.6rem]">Challenge</p>
+                <p className="eyebrow mb-2">Challenge</p>
                 <p className="text-sm leading-relaxed text-steel-200">{c.challenge}</p>
               </div>
               <div className="p-5">
-                <p className="eyebrow mb-2 text-[0.6rem] text-volt-300">Solution</p>
+                <p className="eyebrow mb-2 text-volt-300">Solution</p>
                 <p className="text-sm leading-relaxed text-steel-200">{c.solution}</p>
               </div>
             </div>
@@ -272,10 +270,11 @@ export default function CaseStudy() {
 
         <header className="mt-10 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs text-volt-300">Case study {pad2(project.order)}</span>
+            <p className="flex flex-wrap items-center gap-x-2 text-sm text-steel-400">
+              <span>Case study</span>
+              <span aria-hidden="true" className="text-steel-600">·</span>
               <StatusBadge {...project.status} />
-            </div>
+            </p>
             {/* vt-title / vt-shot: the clicked project card's title and screenshot morph into these (lib/viewTransitions.ts) */}
             <h1
               data-vt-static
@@ -289,7 +288,7 @@ export default function CaseStudy() {
           <dl className="grid content-end gap-x-6 gap-y-4 self-end sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
             {meta.map((m) => (
               <div key={m.label} className="border-t hairline pt-3">
-                <dt className="eyebrow text-[0.6rem]">{m.label}</dt>
+                <dt className="eyebrow">{m.label}</dt>
                 <dd className="mt-1 text-sm text-steel-100">{m.value}</dd>
               </div>
             ))}
@@ -305,7 +304,7 @@ export default function CaseStudy() {
         <div className="mt-20 grid gap-12 lg:grid-cols-12">
           <nav aria-label="Case study sections" className="hidden lg:col-span-3 lg:block">
             <ol className="sticky top-28 space-y-1 border-l hairline">
-              {blocks.map((b, i) => (
+              {blocks.map((b) => (
                 <li key={b.id}>
                   <a
                     href={`#${b.id}`}
@@ -314,7 +313,6 @@ export default function CaseStudy() {
                       activeId === b.id ? "border-volt-400 text-white" : "border-transparent text-steel-400 hover:border-white/30"
                     }`}
                   >
-                    <span className="font-mono text-[0.68rem] text-steel-500">{pad2(i + 1)}</span>
                     {b.title}
                   </a>
                 </li>
@@ -323,11 +321,10 @@ export default function CaseStudy() {
           </nav>
 
           <div className="space-y-20 lg:col-span-9">
-            {blocks.map((b, i) => (
+            {blocks.map((b) => (
               <section key={b.id} id={b.id} aria-labelledby={`${b.id}-h`} className="scroll-mt-28">
                 <Reveal>
                   <h2 id={`${b.id}-h`} className="mb-6 flex items-baseline gap-4 text-2xl font-semibold text-steel-50 md:text-3xl">
-                    <span className="font-mono text-sm font-normal text-volt-300">{pad2(i + 1)}</span>
                     {b.title}
                   </h2>
                   {b.body}
@@ -337,7 +334,7 @@ export default function CaseStudy() {
 
             {project.caseStudy.sources && project.caseStudy.sources.length > 0 && (
               <aside aria-label="Sources" className="rounded-2xl border hairline p-5">
-                <p className="eyebrow mb-3 text-[0.6rem]">Sources</p>
+                <p className="eyebrow mb-3">Sources</p>
                 <ul className="space-y-1.5 text-sm">
                   {project.caseStudy.sources.map((s) => (
                     <li key={s.label}>
@@ -363,7 +360,7 @@ export default function CaseStudy() {
             className="group mt-24 flex flex-col gap-3 border-t hairline pt-10 sm:flex-row sm:items-end sm:justify-between"
           >
             <span>
-              <span className="eyebrow block text-[0.62rem]">Next case study</span>
+              <span className="eyebrow block">Next case study</span>
               <span data-vt-title className="mt-2 block w-fit font-display text-3xl font-semibold text-steel-50 group-hover:text-white md:text-4xl">
                 {next.title}
               </span>

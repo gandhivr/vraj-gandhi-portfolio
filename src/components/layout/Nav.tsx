@@ -40,7 +40,7 @@ export function Nav() {
       }`}
     >
       <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between gap-6 md:h-[72px]">
-        <Link to="/" className="group flex items-center gap-3" aria-label="Vraj Gandhi — home">
+        <Link to="/" className="group flex items-center gap-3" aria-label="Vraj Gandhi, home">
           <Monogram />
           <span className="hidden font-display text-[0.95rem] font-medium tracking-tight text-steel-100 sm:inline">
             Vraj Gandhi
@@ -91,14 +91,13 @@ export function Nav() {
       <Dialog open={menuOpen} onClose={() => setMenuOpen(false)} title="Menu" variant="sheet" hideTitle>
         <div className="container-x flex min-h-full flex-col justify-between gap-10 py-8">
           <ul className="space-y-1">
-            {NAV_ITEMS.map((item, i) => (
+            {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={hrefFor(item.id)}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-baseline gap-4 border-b border-white/[0.06] py-4 font-display text-3xl font-medium text-steel-100 hover:text-white"
+                  className="block border-b border-white/[0.06] py-4 font-display text-3xl font-medium text-steel-100 hover:text-white"
                 >
-                  <span className="font-mono text-xs text-volt-300">{String(i + 1).padStart(2, "0")}</span>
                   {item.label}
                 </a>
               </li>

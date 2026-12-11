@@ -38,7 +38,6 @@ export function Skills() {
       <div className="container-x">
         <SectionHeading
           id="skills-title"
-          index="03"
           label="Technical skills"
           title={
             <>
@@ -64,7 +63,7 @@ export function Skills() {
                   >
                     <div className="mb-4 flex items-center justify-between gap-3">
                       <h3 className="font-display text-base font-medium text-steel-50">{group.label}</h3>
-                      {layer && <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-steel-500">Layer · {layer.label}</span>}
+                      {layer && <span className="text-xs text-steel-500">{layer.label} layer</span>}
                     </div>
                     <ul className="flex flex-wrap gap-2">
                       {group.skills.map((skill) => {
@@ -110,9 +109,9 @@ export function Skills() {
                 <Evidence skill={selected.skill} />
               ) : (
                 <div className="surface-metal rounded-2xl p-6">
-                  <p className="eyebrow text-[0.62rem]">Evidence</p>
+                  <p className="eyebrow">Evidence</p>
                   <p className="mt-3 text-sm leading-relaxed text-steel-300">
-                    Pick any skill on the left. You&rsquo;ll see where it&rsquo;s used — case studies on this site, or repositories on GitHub you can read.
+                    Pick any skill on the left. You&rsquo;ll see where it&rsquo;s used: case studies on this site, or repositories on GitHub you can read.
                   </p>
                 </div>
               )}
@@ -132,7 +131,7 @@ function Evidence({ skill }: { skill: Skill }) {
   return (
     // A new key per skill remounts the card, so it swings in again (CSS .swing-in) each time a skill is picked.
     <div key={skill.name} className="swing-in surface-metal rounded-2xl p-6">
-      <p className="eyebrow text-[0.62rem]">Where I&rsquo;ve used it</p>
+      <p className="eyebrow">Where I&rsquo;ve used it</p>
       <p className="mt-2 font-display text-xl font-medium text-steel-50">{skill.name}</p>
       {none ? (
         <p className="mt-3 text-sm leading-relaxed text-steel-400">
@@ -145,7 +144,7 @@ function Evidence({ skill }: { skill: Skill }) {
               <Link to={`/work/${p.slug}`} className="group flex items-center justify-between gap-3 rounded-lg px-2 py-2 -mx-2 text-sm text-steel-100 hover:bg-white/[0.04]">
                 <span>
                   {p.title}
-                  <span className="ml-2 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-steel-500">Case study</span>
+                  <span className="ml-2 text-xs text-steel-500">Case study</span>
                 </span>
                 <Icon name="arrowRight" className="size-4 text-steel-400 transition-transform group-hover:translate-x-0.5" />
               </Link>

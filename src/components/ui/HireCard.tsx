@@ -38,19 +38,17 @@ export function HireCard({ className = "" }: { className?: string }) {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <Monogram />
-                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-steel-400">Developer ID</span>
+                  <span className="text-xs font-medium text-steel-400">Developer ID</span>
                 </div>
                 {profile.availability && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-signal-400/30 bg-ink-900/60 px-2 py-1 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-signal-400">
-                    <span className="size-1.5 rounded-full bg-signal-400" /> {profile.availability}
-                  </span>
+                  <span className="text-[0.7rem] font-medium text-signal-400">{profile.availability}</span>
                 )}
               </div>
               <Chip />
               <div>
                 <p className="text-chrome font-display text-[1.65rem] font-semibold leading-none tracking-tight sm:text-3xl">{profile.name}</p>
-                <p className="mt-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-volt-300">{profile.roles.join(" · ")}</p>
-                <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-2.5 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-steel-400">
+                <p className="mt-2 text-xs text-volt-300">{profile.roles.join(" & ")}</p>
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-2.5 text-[0.7rem] text-steel-400">
                   <span>{profile.location.split(",")[0]}, India</span>
                   <span>
                     {profile.education.degree.replace("Information Technology", "IT")} · {profile.education.school}
@@ -65,7 +63,7 @@ export function HireCard({ className = "" }: { className?: string }) {
             <div className="absolute inset-x-0 top-6 h-9 bg-gradient-to-r from-ink-950 via-ink-700 to-ink-950" />
             <div className="absolute -bottom-24 -right-10 size-56 rounded-full bg-volt-500/15 blur-3xl" />
             <div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
-              <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-volt-300">Recruiter quick view</p>
+              <p className="text-xs font-medium text-volt-300">Recruiter quick view</p>
               <dl className="mt-3 space-y-2 text-[0.72rem] leading-snug">
                 <Row label="Roles" value={profile.targetRoles.slice(0, 2).join(" · ")} />
                 <Row label="Stack" value="React · TypeScript · Node.js · Python" />
@@ -76,7 +74,7 @@ export function HireCard({ className = "" }: { className?: string }) {
           </div>
         </div>
       </Tilt>
-      <p className="mt-3 flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-steel-500">
+      <p className="mt-3 flex items-center gap-2 text-xs text-steel-500">
         <Icon name="rotate" className="size-3.5" /> Hover or tap the card to flip it
       </p>
     </div>
@@ -86,7 +84,7 @@ export function HireCard({ className = "" }: { className?: string }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid grid-cols-[4.2rem_1fr] gap-2">
-      <dt className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-steel-500">{label}</dt>
+      <dt className="text-[0.7rem] text-steel-500">{label}</dt>
       <dd className="min-w-0 truncate text-steel-100">{value}</dd>
     </div>
   );

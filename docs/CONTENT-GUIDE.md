@@ -14,7 +14,7 @@ Rules the code follows, so you can rely on them:
 
 | File | Controls |
 | --- | --- |
-| `src/content/profile.ts` | Name, roles, intro, education, current role, availability badge, email, links, resume file, portrait, About text and quick facts |
+| `src/content/profile.ts` | Name, roles, intro, education, latest internship, availability line, email, links, resume file, portrait, About text and quick facts |
 | `src/content/projects.ts` | Every project and its full case study |
 | `src/content/skills.ts` | Skill groups, and which projects/repos prove each skill |
 | `src/content/experience.ts` | Timeline (internships, education) and hackathons, events, volunteering, certificates |
@@ -38,7 +38,7 @@ In `profile.ts`, set `availability`, for example:
 availability: "Open to internships · Summer 2027",
 ```
 
-A small green status pill appears above your name. Leave it `undefined` to hide it. It currently says "Open to opportunities". A specific line, such as the role type and start month, works better for recruiters.
+A short line in green appears above your name. Leave it `undefined` to hide it. It currently says "Open to opportunities". A specific line, such as the role type and start month, works better for recruiters.
 
 ### Hero highlights row
 

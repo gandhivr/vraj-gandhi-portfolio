@@ -139,11 +139,11 @@
     color: transparent;
   }
 
+  /* Small label above a heading or value. Plain sentence case on purpose: no monospace,
+     capitals or wide letter-spacing, which read as a generated template. */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--color-steel-400);
   }
 

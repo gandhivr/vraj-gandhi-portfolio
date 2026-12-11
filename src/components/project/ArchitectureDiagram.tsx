@@ -20,12 +20,9 @@ export function ArchitectureDiagram({ data, compact = false }: { data: Architect
               }`}
             >
               <p
-                className={`flex items-center gap-2 font-mono uppercase tracking-[0.14em] text-steel-400 ${
-                  compact ? "mb-2 text-[0.55rem] sm:text-[0.6rem]" : "mb-3 text-[0.66rem]"
-                }`}
+                className={`truncate font-medium text-steel-300 ${compact ? "mb-2 text-[0.62rem] sm:text-[0.7rem]" : "mb-3 text-sm"}`}
               >
-                <span className="text-volt-300">{String(i + 1).padStart(2, "0")}</span>
-                <span className="truncate">{layer.name}</span>
+                {layer.name}
               </p>
               <ul className={compact ? "space-y-1.5" : "space-y-2"}>
                 {layer.nodes.map((node) => (
@@ -66,7 +63,7 @@ function Connector({ label, compact }: { label?: string; compact: boolean }) {
         <path d="M4 12h16M14 6l6 6-6 6" />
       </svg>
       {label && (
-        <span className="text-center font-mono text-[0.62rem] uppercase leading-snug tracking-[0.12em] text-steel-400 lg:max-w-24">{label}</span>
+        <span className="text-center text-xs leading-snug text-steel-400 lg:max-w-24">{label}</span>
       )}
     </div>
   );

@@ -46,14 +46,13 @@ export function Experience() {
       <div className="container-x">
         <SectionHeading
           id="experience-title"
-          index="04"
           label="Experience & achievements"
           title={
             <>
               Learning by building, <span className="text-steel-400">in teams and on deadlines.</span>
             </>
           }
-          description="Internships and studies first, then the hackathons and competitions I've entered, the masterclasses and academic events I've attended, my showcases and volunteering, and invitations I've received. Everything listed is participation — no awards are claimed."
+          description="Internships and studies first, then the hackathons and competitions I've entered, the masterclasses and academic events I've attended, my showcases and volunteering, and invitations I've received. Everything listed is participation, not awards."
         />
 
         {/* Experience and Education side by side (stacked on phones). The activities come in
@@ -91,7 +90,7 @@ export function Experience() {
         )}
       </div>
 
-      <Dialog open={cert !== null} onClose={() => setCert(null)} title={cert ? `Certificate — ${cert.title}` : "Certificate"}>
+      <Dialog open={cert !== null} onClose={() => setCert(null)} title={cert ? `Certificate: ${cert.title}` : "Certificate"}>
         {cert && <CertificateView src={cert.src} title={cert.title} />}
       </Dialog>
     </section>
@@ -169,7 +168,7 @@ function TimelineEntry({ item, delay, onOpenCert }: { item: TimelineItem; delay:
 function ActivityEntry({ activity: a, delay, onOpenCert }: { activity: Activity; delay: number; onOpenCert: OpenCert }) {
   return (
     <RevealLi delay={delay} className="grid list-none gap-2 border-b hairline py-5 sm:grid-cols-12 sm:gap-6">
-      <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-volt-300 sm:col-span-3 sm:pt-1">{a.kind}</span>
+      <span className="text-sm text-volt-300 sm:col-span-3 sm:pt-1">{a.kind}</span>
       <div className="sm:col-span-9">
         <p className="font-display text-lg font-medium text-steel-50">{a.title}</p>
         {(a.org || a.date) && (

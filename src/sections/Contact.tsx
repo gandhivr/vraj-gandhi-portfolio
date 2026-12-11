@@ -14,12 +14,8 @@ export function Contact() {
 
       <div className="container-x">
         <Reveal tilt>
-          <p className="eyebrow mb-6 flex items-center gap-3">
-            <span className="text-volt-300">06</span>
-            <span aria-hidden="true" className="h-px w-8 bg-steel-500/60" />
-            <span>Contact</span>
-          </p>
-          <h2 id="contact-title" className="max-w-5xl text-[clamp(2.4rem,7vw,5.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em]">
+          <p className="eyebrow mb-6">Contact</p>
+          <h2 id="contact-title" className="max-w-5xl text-[clamp(2.4rem,7vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
             <span className="text-chrome">Let&rsquo;s build</span>
             <br />
             something intelligent.
@@ -29,7 +25,7 @@ export function Contact() {
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal delay={0.06} className="lg:col-span-5">
             <p className="max-w-md text-[1.05rem] leading-relaxed text-steel-300">
-              Hiring for an AI/ML, full-stack or software developer role, or have a project in mind? Send a message — I read everything and reply from my own inbox.
+              Hiring for an AI/ML, full-stack or software developer role, or have a project in mind? Send a message. I read everything and reply from my own inbox.
             </p>
             <HireCard className="mt-10 max-w-[420px]" />
             <ul className="mt-10 border-t hairline">
@@ -51,7 +47,7 @@ export function Contact() {
                   <span className="flex items-center gap-4">
                     <Icon name="file" className="size-5 text-steel-400" />
                     <span>
-                      <span className="block eyebrow text-[0.6rem]">Resume</span>
+                      <span className="block eyebrow">Resume</span>
                       <span className="block text-sm">{profile.resume.fileName}</span>
                     </span>
                   </span>
@@ -76,7 +72,7 @@ function ContactLink({ icon, label, value, href }: { icon: "linkedin" | "github"
       <span className="flex min-w-0 items-center gap-4">
         <Icon name={icon} className="size-5 shrink-0 text-steel-400" />
         <span className="min-w-0">
-          <span className="block eyebrow text-[0.6rem]">{label}</span>
+          <span className="block eyebrow">{label}</span>
           <span className="block truncate text-sm">{value}</span>
         </span>
       </span>
@@ -102,7 +98,7 @@ function EmailRow() {
       <a href={`mailto:${profile.email}`} className="flex min-w-0 items-center gap-4 text-steel-100 hover:text-white">
         <Icon name="mail" className="size-5 shrink-0 text-steel-400" />
         <span className="min-w-0">
-          <span className="block eyebrow text-[0.6rem]">Email</span>
+          <span className="block eyebrow">Email</span>
           <span className="block truncate text-sm">{profile.email}</span>
         </span>
       </a>
@@ -168,7 +164,7 @@ function ContactForm() {
           <Icon name="check" className="size-5" />
         </span>
         <h3 className="mt-5 font-display text-2xl font-medium text-steel-50">Message delivered.</h3>
-        <p className="mt-2 text-steel-300">Thanks for reaching out — I&rsquo;ll reply to {status.email}.</p>
+        <p className="mt-2 text-steel-300">Thanks for reaching out. I&rsquo;ll reply to {status.email}.</p>
         <button type="button" onClick={() => setStatus({ state: "idle" })} className="mt-6 text-sm text-steel-300 underline-offset-4 hover:text-white hover:underline">
           Send another message
         </button>
@@ -267,7 +263,7 @@ function ContactForm() {
       )}
       {status.state === "mailto" && (
         <div role="status" className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-steel-200">
-          Your email app should now be open with this message filled in — press send there. If nothing opened, write to{" "}
+          Your email app should now be open with this message filled in. Press send there. If nothing opened, write to{" "}
           <a className="underline underline-offset-4" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>

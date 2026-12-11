@@ -174,10 +174,9 @@ export function HeroVisual({ active, onHover, onSelect }: Props) {
       {hint && (canDrag || showFallback) && (
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 right-0 flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-steel-500"
+          className="pointer-events-none absolute bottom-1 right-0 text-xs text-steel-500"
         >
-          <span className="inline-block size-1.5 rounded-full bg-volt-400/70" />
-          {hint === "touch" ? "Swipe to spin · tap a layer" : "Drag to rotate · click a layer"}
+          {hint === "touch" ? "Swipe to spin, tap a layer" : "Drag to rotate, click a layer"}
         </p>
       )}
     </div>

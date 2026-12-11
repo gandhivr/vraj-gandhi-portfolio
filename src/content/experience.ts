@@ -33,7 +33,7 @@ export const timeline: TimelineItem[] = [
     kind: "experience",
     // Title describes the work on the certificate, which names no designation.
     // TODO(vraj): replace it if you had an official job title.
-    title: "Intern — Website Management & Admissions",
+    title: "Intern, Website Management & Admissions",
     org: "LJ University",
     period: "Apr 2026 – Jul 2026",
     location: "Ahmedabad",
@@ -71,10 +71,10 @@ export const activities: Activity[] = [
   {
     published: true,
     kind: "Competition",
-    title: "ARENA 2026 — Techathon",
+    title: "ARENA 2026 Techathon",
     org: "IMS Ahmedabad",
     date: "8 Aug 2026",
-    detail: "Took part in ARENA 2026 — Techathon, a technical competition organised by IMS Ahmedabad, and received feedback from the judges.",
+    detail: "Took part in the ARENA 2026 Techathon, a technical competition organised by IMS Ahmedabad, and received feedback from the judges.",
     certificate: "/certificates/arena-2026-techathon-ims.webp",
   },
   {
@@ -107,11 +107,11 @@ export const activities: Activity[] = [
   {
     published: true,
     kind: "Hackathon",
-    title: "HackTheSpring '26 — Hack.X",
+    title: "HackTheSpring '26 (Hack.X)",
     org: "Government Engineering College, Gandhinagar",
     date: "20–21 Feb 2026",
     detail:
-      "Built Agro AI Assistant end to end and presented it at the hackathon — an AI assistant for crop health, crop advice and market prices, now live as Khetastra AI.",
+      "Built Agro AI Assistant end to end and presented it at the hackathon. It's an AI assistant for crop health, crop advice and market prices, now live as Khetastra AI.",
     certificate: "/certificates/hackthespring-2026-gec-gandhinagar.webp",
     link: { label: "Read the case study", href: "/work/agro-ai-assistant" },
   },
@@ -146,7 +146,7 @@ export const activities: Activity[] = [
   {
     published: true,
     kind: "Volunteering",
-    title: "ICRAECA-2025 — International Conference",
+    title: "ICRAECA-2025 International Conference",
     org: "LJ School of Computer Applications · IFERP Academy",
     date: "24–25 Jan 2025",
     detail:

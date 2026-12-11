@@ -77,7 +77,6 @@ export function GitHub() {
       <div className="container-x">
         <SectionHeading
           id="github-title"
-          index="05"
           label="GitHub"
           title={
             <>
@@ -103,7 +102,7 @@ export function GitHub() {
             </div>
           </div>
           <div className="md:col-span-6">
-            <p className="eyebrow mb-2 text-[0.6rem]">Primary language by repository ({languages.total})</p>
+            <p className="eyebrow mb-2">Primary language by repository ({languages.total})</p>
             <div className="flex h-2 overflow-hidden rounded-full bg-white/[0.05]" role="img" aria-label={languages.list.map(([l, n]) => `${l}: ${n}`).join(", ")}>
               {languages.list.map(([lang, n]) => (
                 <span key={lang} style={{ width: `${(n / Math.max(1, languages.total)) * 100}%`, background: LANG_COLORS[lang] ?? "#6f7786" }} />
@@ -118,7 +117,7 @@ export function GitHub() {
               ))}
             </ul>
           </div>
-          <p className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-steel-500 md:col-span-2 md:text-right">
+          <p className="text-xs text-steel-500 md:col-span-2 md:text-right">
             {data.source === "live" ? "Live from GitHub API" : `Snapshot · ${formatDate(data.fetchedAt)}`}
           </p>
         </Reveal>

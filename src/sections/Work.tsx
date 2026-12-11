@@ -9,7 +9,6 @@ import { Icon } from "../components/ui/Icon";
 import { ProjectVisual } from "../components/project/ProjectVisual";
 import { Tilt } from "../components/ui/Tilt";
 import { DepthIn } from "../components/ui/Motion3D";
-import { pad2 } from "../lib/format";
 
 export function Work() {
   // One ranked list (by `order`); each project's badge says whether it is live, completed or in development.
@@ -21,7 +20,6 @@ export function Work() {
       <div className="container-x">
         <SectionHeading
           id="work-title"
-          index="01"
           label="Selected work"
           title={
             <>
@@ -53,7 +51,7 @@ export function Work() {
 
         <Reveal className="mt-10">
           <a href="#github" className="group flex items-center justify-between gap-4 border-y hairline py-6 text-sm text-steel-300 hover:text-white">
-            <span>More repositories — AI agents, ML services and full-stack apps — are listed in the GitHub section.</span>
+            <span>More repositories, including AI agents, ML services and full-stack apps, are listed in the GitHub section.</span>
             <Icon name="arrowDown" className="size-5 shrink-0 transition-transform group-hover:translate-y-0.5" />
           </a>
         </Reveal>
@@ -69,14 +67,13 @@ function ProjectRow({ project }: { project: Project }) {
       data-vt-card
       className="group grid gap-3 py-6 transition-[background-color,transform] duration-500 ease-out hover:bg-white/[0.02] md:grid-cols-12 md:items-center md:gap-6 md:hover:translate-x-2 motion-reduce:hover:translate-x-0"
     >
-      <span className="font-mono text-xs text-volt-300 md:col-span-1">{pad2(project.order)}</span>
-      <span className="md:col-span-4">
+      <span className="md:col-span-5">
         <span data-vt-title className="block w-fit font-display text-xl font-medium text-steel-50">
           {project.title}
         </span>
         <span className="mt-1 block text-sm text-steel-400">{project.tagline}</span>
         {project.context && (
-          <span className="mt-2 block font-mono text-[0.66rem] uppercase tracking-[0.12em] text-steel-500">{project.context}</span>
+          <span className="mt-2 block text-xs text-steel-500">{project.context}</span>
         )}
       </span>
       <span className="flex flex-wrap gap-1.5 md:col-span-4">
@@ -109,11 +106,15 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
       </Reveal>
 
       <Reveal delay={0.08} className="min-w-0 lg:col-span-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs text-volt-300">{pad2(project.order)}</span>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-steel-400">
           <StatusBadge {...project.status} />
-          {project.context && <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-steel-400">{project.context}</span>}
-        </div>
+          {project.context && (
+            <>
+              <span aria-hidden="true" className="text-steel-600">·</span>
+              <span>{project.context}</span>
+            </>
+          )}
+        </p>
         <h3 id={`p-${project.slug}`} data-vt-title className="mt-5 w-fit text-3xl font-semibold text-steel-50 md:text-4xl">
           <Link to={href} className="hover:text-white">
             {project.title}
@@ -122,14 +123,14 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
         <p className="mt-3 text-lg leading-snug text-steel-200">{project.tagline}</p>
         {project.role && (
           <p className="mt-3 text-sm text-steel-300">
-            <span className="text-steel-500">Role · </span>
+            <span className="text-steel-500">Role: </span>
             {project.role}
           </p>
         )}
         <p className="mt-4 leading-relaxed text-steel-400">{project.summary}</p>
 
         <div className="mt-6">
-          <p className="eyebrow mb-2.5 text-[0.62rem]">Built with</p>
+          <p className="eyebrow mb-2.5">Built with</p>
           <ul className="flex flex-wrap gap-1.5">
             {project.tags.map((t) => (
               <li key={t}>

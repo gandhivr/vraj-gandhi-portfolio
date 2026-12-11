@@ -32,11 +32,10 @@ export function ProjectVisual({ project, priority = false }: { project: Project;
     return (
       <BrowserFrame>
         <div className="aspect-[16/10] w-full bg-blueprint-panel p-5 sm:p-8">
-          <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-steel-400">{d.title}</p>
+          <p className="mb-4 text-sm font-medium text-steel-300">{d.title}</p>
           <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            {d.items.map((t, i) => (
+            {d.items.map((t) => (
               <li key={t} className="rounded-lg border border-white/[0.08] bg-ink-850/90 px-3 py-2.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]">
-                <span className="block font-mono text-[0.62rem] text-volt-300">T{String(i + 1).padStart(2, "0")}</span>
                 <span className="block truncate font-mono text-[0.8rem] text-steel-100">{t}</span>
               </li>
             ))}
@@ -51,7 +50,7 @@ export function ProjectVisual({ project, priority = false }: { project: Project;
     return (
       <BrowserFrame>
         <div className="aspect-[16/10] w-full overflow-hidden bg-blueprint-panel p-4 sm:p-6">
-          <p className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-steel-400">System architecture</p>
+          <p className="mb-3 text-sm font-medium text-steel-300">System architecture</p>
           <ArchitectureDiagram data={project.caseStudy.architecture} compact />
         </div>
       </BrowserFrame>

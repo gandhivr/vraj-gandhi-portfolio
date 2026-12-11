@@ -15,7 +15,7 @@ export interface RouteMeta {
   noindex?: boolean;
 }
 
-export const SITE_TITLE = "Vraj Gandhi — AI/ML Engineer & Full Stack Developer";
+export const SITE_TITLE = "Vraj Gandhi | AI/ML Engineer & Full Stack Developer";
 
 export const HOME_DESCRIPTION =
   "Vraj Gandhi is a BSc IT student at LJ University building AI-powered, full-stack applications with React, TypeScript, Node.js, Python and MongoDB. Projects, case studies, resume and contact.";
@@ -26,7 +26,7 @@ export function homeMeta(): RouteMeta {
 
 export function caseStudyMeta(project: Project): RouteMeta {
   return {
-    title: `${project.title} — case study · Vraj Gandhi`,
+    title: `${project.title}: case study | Vraj Gandhi`,
     description: `${project.tagline} ${project.summary}`,
     path: `/work/${project.slug}`,
   };
