@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "../content/profile";
-import { excludedRepos, featuredRepos } from "../content/github";
+import { featuredRepos, isExcludedRepo } from "../content/github";
 import { getSnapshot, loadGitHub, type GhData, type GhRepo } from "../lib/github";
 import { formatDate, formatMonthYear, timeAgo } from "../lib/format";
 import { SectionHeading } from "../components/ui/SectionHeading";
@@ -54,9 +54,10 @@ export function GitHub() {
   const when = (iso: string) => (now === null ? `on ${formatDate(iso)}` : timeAgo(iso, now));
 
   const meaningful = useMemo(
-    () => data.repos.filter((r) => !r.fork && r.size > 0 && !excludedRepos.includes(r.name)),
+    () => data.repos.filter((r) => !r.fork && r.size > 0 && !isExcludedRepo(r.name)),
     [data.repos],
   );
+  const events = useMemo(() => data.events.filter((e) => !isExcludedRepo(e.repo)).slice(0, 5), [data.events]);
 
   const languages = useMemo(() => {
     const counts = new Map<string, number>();
@@ -189,11 +190,11 @@ export function GitHub() {
                   </li>
                 ))}
               </ol>
-              {data.events.length > 0 && (
+              {events.length > 0 && (
                 <>
                   <h3 className="eyebrow mb-3 mt-8">Latest public activity</h3>
                   <ul className="space-y-2 text-sm text-steel-300">
-                    {data.events.slice(0, 5).map((e, i) => (
+                    {events.map((e, i) => (
                       <li key={`${e.created_at}-${i}`} className="flex justify-between gap-3">
                         <span className="truncate">
                           {e.type === "PushEvent"

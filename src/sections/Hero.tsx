@@ -5,6 +5,8 @@ import { activities, timeline } from "../content/experience";
 import { skillGroups } from "../content/skills";
 import { Action } from "../components/ui/Action";
 import { CountUp, Magnetic } from "../components/ui/Motion3D";
+import { Reveal } from "../components/ui/Reveal";
+import { Tilt } from "../components/ui/Tilt";
 import { HeroVisual } from "../components/three/HeroVisual";
 import { STACK_LAYERS, focusSkillGroup } from "../components/three/layers";
 
@@ -24,12 +26,16 @@ export function Hero() {
 
       <div className="container-x grid items-center gap-6 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-12 lg:gap-4">
         {/* ── Text ─────────────────────────────────────── */}
-        <div className="relative z-10 lg:col-span-6 lg:py-10">
-          <p className="rise-in eyebrow flex flex-wrap items-center gap-x-3 gap-y-1" style={at(0)}>
-            {profile.availability ? <span className="text-signal-400">{profile.availability}</span> : null}
-            {profile.availability ? <span aria-hidden="true" className="text-steel-600">·</span> : null}
-            <span>BSc IT · LJ University · Ahmedabad</span>
-          </p>
+        <div className="hero-par-text relative z-10 lg:col-span-6 lg:py-10">
+          {/* Phones and tablets: the photo sits beside the status line, so it's on the first screen. */}
+          <div className="flex items-center gap-4 sm:gap-5">
+            <PhotoCard compact className="w-[104px] shrink-0 sm:w-[112px] lg:hidden" />
+            <p className="rise-in eyebrow flex flex-wrap items-center gap-x-3 gap-y-1" style={at(0)}>
+              {profile.availability ? <span className="text-signal-400">{profile.availability}</span> : null}
+              {profile.availability ? <span aria-hidden="true" className="text-steel-600 max-sm:hidden">·</span> : null}
+              <span>BSc IT · LJ University · Ahmedabad</span>
+            </p>
+          </div>
 
           <h1 id="hero-title" className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em]">
             <span className="sr-only">
@@ -68,15 +74,19 @@ export function Hero() {
             </Action>
           </div>
 
-          <div style={at(440)} className="rise-in">
-            <ProofStats />
-          </div>
+          <ProofStats />
         </div>
 
-        {/* ── 3D stack + legend ───────────────────────── */}
+        {/* ── Photo + 3D stack + legend ───────────────── */}
         <div className="relative lg:col-span-6">
           <div className="relative h-[340px] sm:h-[420px] lg:h-[520px]">
-            <HeroVisual active={activeLayer} onHover={setActiveLayer} onSelect={select} />
+            {/* on desktops the stack moves right to make room for the photo in front of it */}
+            <div className="hero-par-visual absolute inset-y-0 left-0 right-0 lg:left-[14%]">
+              <HeroVisual active={activeLayer} onHover={setActiveLayer} onSelect={select} />
+            </div>
+            <div className="hero-par-photo absolute bottom-[7%] left-0 z-20 hidden w-[210px] lg:block xl:w-[236px]">
+              <PhotoCard />
+            </div>
           </div>
           <StackLegend active={activeLayer} onHover={setActiveLayer} onSelect={select} />
         </div>
@@ -85,6 +95,45 @@ export function Hero() {
       <AtAGlance />
       <SkillsRibbon />
     </section>
+  );
+}
+
+/**
+ * The portrait, so visitors see who they're reading about on the first screen.
+ * Desktop: a framed photo standing in front of the 3D stack. Phones and tablets: a smaller
+ * card beside the status line. It swings in (CSS .photo-in, transform only, so it's painted
+ * at once), catches one sweep of light (.photo-sweep), floats (desktop) and leans towards
+ * the pointer or the phone's tilt (<Tilt>). Both copies are in the pre-rendered HTML and
+ * pick the same 480px file, so it is one small download.
+ */
+function PhotoCard({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
+  const p = profile.portrait;
+  return (
+    <div className={`photo-in ${compact ? "photo-in-compact" : ""} ${className}`} style={at(compact ? 60 : 420)}>
+      <div className={compact ? "" : "animate-float"}>
+        <Tilt rounded={compact ? "rounded-xl" : "rounded-2xl"} max={compact ? 7 : 10}>
+          <figure className={`surface-metal photo-sweep ${compact ? "rounded-xl p-1" : "rounded-2xl p-2"}`}>
+            <img
+              src={p.src}
+              srcSet={p.srcSet}
+              sizes={compact ? "112px" : "240px"}
+              alt={p.alt}
+              width={p.width}
+              height={p.height}
+              fetchPriority="high"
+              decoding="async"
+              className={`block aspect-[4/5] w-full object-cover ${compact ? "rounded-[0.55rem]" : "rounded-xl"}`}
+            />
+            {!compact && (
+              <figcaption className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-2.5 text-[0.8rem] leading-tight text-steel-400">
+                <span className="text-steel-100">{profile.name}</span>
+                <span>Ahmedabad, India</span>
+              </figcaption>
+            )}
+          </figure>
+        </Tilt>
+      </div>
+    </div>
   );
 }
 
@@ -190,8 +239,8 @@ function ProofStats() {
   if (stats.length === 0) return null;
   return (
     <ul aria-label="Highlights" className="mt-10 grid max-w-xl grid-cols-2 border-t hairline sm:grid-cols-4">
-      {stats.map((s) => (
-        <li key={s.label}>
+      {stats.map((s, i) => (
+        <li key={s.label} className="rise-in" style={at(440 + i * 80)}>
           <a href={s.href} className="group block py-4 pr-4 transition-colors">
             <span className="block font-display text-[1.7rem] font-semibold leading-none tracking-tight text-steel-50 group-hover:text-white">
               <CountUp value={s.value} />
@@ -222,10 +271,10 @@ function AtAGlance() {
     <div className="container-x mt-12 lg:mt-6">
       <dl className="grid border-y hairline sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item, i) => (
-          <div key={item.label} className={`hairline py-5 pr-5 ${cell[i]}`}>
+          <Reveal key={item.label} delay={i * 0.07} className={`hairline py-5 pr-5 ${cell[i]}`}>
             <dt className="eyebrow">{item.label}</dt>
             <dd className="mt-2 text-sm leading-snug text-steel-100">{item.value}</dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </div>

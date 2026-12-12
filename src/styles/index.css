@@ -297,6 +297,125 @@
   }
 }
 
+/* Hero photo (PhotoCard in sections/Hero.tsx): swings round into place like a card being
+   turned to face you. Transform only (no fade), so the photo is painted on the first frame. */
+@keyframes photo-in {
+  from {
+    transform: perspective(1100px) translate3d(-18px, 36px, 0) rotateY(32deg) rotateX(8deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes photo-in-compact {
+  from {
+    transform: perspective(700px) translate3d(0, 12px, 0) rotateY(-34deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+.photo-in {
+  transform-origin: 30% 85%;
+  animation: photo-in 1.3s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.photo-in-compact {
+  transform-origin: 0% 50%;
+  animation-name: photo-in-compact;
+}
+/* one sweep of light across the photo once it has turned to face you */
+.photo-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.photo-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.2) 50%, transparent 58%);
+  transform: translate3d(-70%, 0, 0);
+}
+@keyframes photo-sweep {
+  to {
+    transform: translate3d(70%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-sweep::after {
+    animation: photo-sweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.15s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-in {
+    animation: none;
+  }
+  .photo-sweep::after {
+    display: none;
+  }
+}
+
+/* Desktop hero depth on scroll: as you scroll away, the text lifts, the photo comes towards
+   you and turns, and the 3D stack sinks back. Runs on the browser's scroll timeline (no
+   JavaScript); at the top of the page nothing is moved. Phones scroll through a taller
+   hero, so they keep it still. */
+@keyframes hero-text-out {
+  to {
+    transform: translate3d(0, -56px, 0);
+  }
+}
+@keyframes hero-photo-out {
+  to {
+    transform: perspective(1200px) translate3d(-12px, -110px, 70px) rotateY(14deg) rotateX(-6deg);
+  }
+}
+@keyframes hero-visual-out {
+  to {
+    transform: translate3d(0, 80px, 0) scale(0.93);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .hero-par-text,
+    .hero-par-photo,
+    .hero-par-visual {
+      animation: hero-text-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+    .hero-par-photo {
+      animation-name: hero-photo-out;
+    }
+    .hero-par-visual {
+      animation-name: hero-visual-out;
+    }
+  }
+}
+
+/* Skill chips pop in one after another when their group scrolls into view (<Reveal>) */
+.js [data-reveal]:not([data-in]) .chip-pop {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.9);
+}
+.chip-pop {
+  transition:
+    opacity 0.45s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+  transition-delay: calc(var(--reveal-delay, 0s) + 0.12s + var(--ci, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not([data-in]) .chip-pop {
+    opacity: 1;
+    transform: none;
+  }
+  .chip-pop {
+    transition: none;
+  }
+}
+
 /* Hero numbers count up from 0 in pure CSS: an animated integer custom property drives a
    CSS counter, so the final value is already in the pre-rendered HTML and no JavaScript runs.
    Browsers without @property simply show the final number. */

@@ -42,8 +42,46 @@ export function measureSectionsBeforeHashJumps() {
   const onClick = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const link = (e.target as Element | null)?.closest?.("a[href^='#']");
-    if (link) measureSectionsAbove(hashTarget(link.getAttribute("href") ?? ""));
+    if (!link) return;
+    const target = hashTarget(link.getAttribute("href") ?? "");
+    measureSectionsAbove(target);
+    if (target) settleOnTarget(target);
   };
   document.addEventListener("click", onClick);
-  return () => document.removeEventListener("click", onClick);
+  return () => {
+    document.removeEventListener("click", onClick);
+    cancelSettle();
+  };
 }
+
+/**
+ * The browser fixes where a smooth scroll ends before it starts. If content above the target
+ * grows on the way (the GitHub section swaps its build-time snapshot for live data when it
+ * comes near), the scroll stops short. Once it ends, line the target up again. Gives up if
+ * the visitor scrolls, taps or presses a key meanwhile, so it never fights them.
+ */
+let cancelSettle = () => {};
+function settleOnTarget(target: Element) {
+  cancelSettle();
+  if (!("onscrollend" in window)) return;
+  const stop = () => {
+    window.removeEventListener("scrollend", onEnd);
+    for (const t of INTERRUPTS) window.removeEventListener(t, stop);
+    window.clearTimeout(timer);
+    cancelSettle = () => {};
+  };
+  const onEnd = () => {
+    stop();
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const off = target.getBoundingClientRect().top - pad;
+    const atBottom = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1;
+    if (Math.abs(off) <= 2 || (off > 0 && atBottom)) return;
+    measureSectionsAbove(target);
+    target.scrollIntoView({ block: "start" });
+  };
+  window.addEventListener("scrollend", onEnd);
+  for (const t of INTERRUPTS) window.addEventListener(t, stop, { passive: true });
+  const timer = window.setTimeout(stop, 5000);
+  cancelSettle = stop;
+}
+const INTERRUPTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { skillGroups } from "../content/skills";
 import { getProject } from "../content/projects";
@@ -66,11 +66,11 @@ export function Skills() {
                       {layer && <span className="text-xs text-steel-500">{layer.label} layer</span>}
                     </div>
                     <ul className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => {
+                      {group.skills.map((skill, si) => {
                         const isSel = selected?.group === group.id && selected.skill.name === skill.name;
                         const hasEvidence = Boolean(skill.projects?.length || skill.repos?.length);
                         return (
-                          <li key={skill.name}>
+                          <li key={skill.name} className="chip-pop" style={{ "--ci": si } as CSSProperties}>
                             <button
                               type="button"
                               aria-pressed={isSel}

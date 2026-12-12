@@ -52,5 +52,25 @@ export const featuredRepos: FeaturedRepo[] = [
   },
 ];
 
-/** Repositories never shown in language stats (empty or not representative). */
-export const excludedRepos = ["readme", "CloneRepo", "VarshaSetu", "Smart-Ecommerce-Web", "khetastra-main", "Vehical"];
+/**
+ * Repositories never shown anywhere in the GitHub section (language stats, "Recently pushed",
+ * "Latest public activity"): empty or not representative ones, the profile README repo, and
+ * internship task repos, which never go on the portfolio. Matched without case.
+ */
+export const excludedRepos = [
+  "readme",
+  "CloneRepo",
+  "VarshaSetu",
+  "Smart-Ecommerce-Web",
+  "khetastra-main",
+  "Vehical",
+  "gandhivr",
+  // internship tasks: keep off the portfolio
+  "datheon",
+  "dynamic-task-tracker",
+  "weather-telemetry-app",
+  "ecommerce-product-catalog",
+];
+
+const excluded = new Set(excludedRepos.map((r) => r.toLowerCase()));
+export const isExcludedRepo = (name: string) => excluded.has(name.toLowerCase());
