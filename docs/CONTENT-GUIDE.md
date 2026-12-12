@@ -175,7 +175,7 @@ Nothing below is shown on the site until you add it.
 - [ ] **AURA, Smart E-Commerce Web:** repositories or live links plus verified details, then publish
 
 ### Experience (`experience.ts`)
-- [ ] **Datheon internship:** the completion certificate → `certificate` (only the offer letter exists so far, and it isn't shown because it contains a personal email); also update `latestInternship` in `profile.ts` and the resume if the role or dates change
+- [ ] **Datheon internship (hidden since 12 Dec 2026):** completed, but Datheon asks for payment for the certificate, so it is set to `published: false` and removed from the resume and GitHub README. To show it again: add the certificate as `certificate`, set `published: true`, and update `latestInternship` and the "Internship" fact in `profile.ts`
 - [ ] **LJ University internship:** official job title, if you had one (the current title describes the work on the certificate)
 - [ ] **Hackathon team leadership:** which event(s) you led → add "Team lead" to that activity
 - [ ] **Invitations (Dewang Mehta IT Awards 2026, Maverick Effect AI Challenge 2026):** what each invitation was for, and the letter or email as `certificate`

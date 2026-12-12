@@ -5,7 +5,7 @@ import { Reveal } from "../components/ui/Reveal";
 export function About() {
   const facts = profile.education.result ? [...about.facts, { label: "Latest result", value: profile.education.result }] : about.facts;
   return (
-    <section id="about" aria-labelledby="about-title" className="defer-render relative border-t hairline py-24 [--defer-h:1430px] md:py-32 md:[--defer-h:990px] lg:[--defer-h:620px]">
+    <section id="about" aria-labelledby="about-title" className="defer-render relative border-t hairline py-24 [--defer-h:1430px] md:py-32 md:[--defer-h:1010px] lg:[--defer-h:620px]">
       <div className="container-x">
         <SectionHeading id="about-title" label="About" title={about.heading} align="left" />
 

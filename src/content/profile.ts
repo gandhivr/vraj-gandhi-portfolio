@@ -24,7 +24,7 @@ export const profile = {
     result: "CGPI 8.58 · after Semester 4" as string | undefined,
   },
   // Shown in the hero's at-a-glance row. Keep it in step with experience.ts.
-  latestInternship: "Full Stack Web Development Intern · Datheon",
+  latestInternship: "Website Management & Admissions Intern · LJ University",
   // Status pill in the hero. Make it specific when you can, e.g.
   // "Open to internships from Jan 2027". undefined = no pill.
   availability: "Open to opportunities" as string | undefined,
@@ -58,7 +58,7 @@ export const about = {
   facts: [
     { label: "Based in", value: "Ahmedabad, India" },
     { label: "Studying", value: "BSc IT · LJ University · 2024–2028" },
-    { label: "Latest internship", value: "Full Stack Web Development Intern · Datheon" },
+    { label: "Internship", value: "Website Management & Admissions · LJ University" },
     { label: "Focus", value: "AI/ML + full-stack web development" },
     { label: "Hackathons", value: "Participant · team lead experience" },
     { label: "Languages", value: "English, Hindi, Gujarati" },

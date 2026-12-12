@@ -42,7 +42,7 @@ export function Experience() {
   const [cert, setCert] = useState<Cert | null>(null);
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="defer-render relative border-t hairline py-24 [--defer-h:4740px] md:py-32 md:[--defer-h:3730px] lg:[--defer-h:2800px]">
+    <section id="experience" aria-labelledby="experience-title" className="defer-render relative border-t hairline py-24 [--defer-h:4470px] md:py-32 md:[--defer-h:3420px] lg:[--defer-h:2580px]">
       <div className="container-x">
         <SectionHeading
           id="experience-title"
@@ -52,7 +52,7 @@ export function Experience() {
               Learning by building, <span className="text-steel-400">in teams and on deadlines.</span>
             </>
           }
-          description="Internships and studies first, then the hackathons and competitions I've entered, the masterclasses and academic events I've attended, my showcases and volunteering, and invitations I've received. Everything listed is participation, not awards."
+          description="My internship and studies first, then the hackathons and competitions I've entered, the masterclasses and academic events I've attended, my showcases and volunteering, and invitations I've received. Everything listed is participation, not awards."
         />
 
         {/* Experience and Education side by side (stacked on phones). The activities come in

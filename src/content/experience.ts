@@ -14,10 +14,12 @@ import type { Activity, ActivityGroup, TimelineItem } from "./types";
 
 export const timeline: TimelineItem[] = [
   {
-    published: true,
+    // Hidden 12 Dec 2026 at Vraj's request: the internship was completed, but Datheon asks for
+    // payment for the certificate, so it isn't shown (also removed from the resume and GitHub README).
+    // To show it again: get the certificate, add it as `certificate`, and set published: true.
+    published: false,
     kind: "experience",
     // From the offer letter (Ref DT/HR-INT/2026/HC9LJ): 4 weeks, starting 15 Oct 2026, fully remote.
-    // TODO(vraj): when you receive the completion certificate, add it as `certificate`.
     title: "Full Stack Web Development Intern",
     org: "Datheon · AI Systems & Automation Studio",
     period: "Oct 2026 – Nov 2026",

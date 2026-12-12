@@ -258,7 +258,7 @@ function AtAGlance() {
     { label: "Targeting", value: profile.targetRoles.join(" · ") },
     { label: "Core stack", value: "React · TypeScript · Node.js · Python · MongoDB · MySQL" },
     { label: "Education", value: `${profile.education.degree} · ${profile.education.school} · ${profile.education.period}` },
-    { label: "Latest internship", value: profile.latestInternship },
+    { label: "Internship", value: profile.latestInternship },
   ];
   // 1 column on phones, 2×2 on tablets, 4 across on desktop. Text in the first column of each row stays flush with the container.
   const cell = [
