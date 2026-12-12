@@ -423,6 +423,28 @@ function Precompile({ onDone }: { onDone: () => void }) {
   return null;
 }
 
+/**
+ * The camera is framed for a box about as wide as it is tall. On desktops the hero puts the
+ * photo beside the stack, so its box is narrower than that: zoom out until the stack fits
+ * the width instead of being cut off at the sides. Wider boxes keep the original framing.
+ */
+const FIT_ASPECT = 0.82;
+function FitToWidth() {
+  const camera = useThree((s) => s.camera);
+  const width = useThree((s) => s.size.width);
+  const height = useThree((s) => s.size.height);
+  const invalidate = useThree((s) => s.invalidate);
+  useLayoutEffect(() => {
+    if (!width || !height) return;
+    const zoom = Math.min(1, width / height / FIT_ASPECT);
+    if (Math.abs(camera.zoom - zoom) < 0.001) return;
+    camera.zoom = zoom;
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, width, height, invalidate]);
+  return null;
+}
+
 export interface StackSceneProps extends SceneProps {
   frameloop: "always" | "never" | "demand";
   onReady: () => void;
@@ -476,6 +498,7 @@ export default function StackScene({ frameloop, onReady, eventSource, ...scene }
       <Stack {...scene} />
       <Particles count={scene.small ? 110 : 240} reduced={scene.reduced} />
       <FloorGrid />
+      <FitToWidth />
       <Precompile onDone={handleCompiled} />
     </Canvas>
   );

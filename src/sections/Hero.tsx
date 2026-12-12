@@ -79,13 +79,14 @@ export function Hero() {
 
         {/* ── Photo + 3D stack + legend ───────────────── */}
         <div className="relative lg:col-span-6">
-          <div className="relative h-[340px] sm:h-[420px] lg:h-[520px]">
-            {/* on desktops the stack moves right to make room for the photo in front of it */}
-            <div className="hero-par-visual absolute inset-y-0 left-0 right-0 lg:left-[14%]">
-              <HeroVisual active={activeLayer} onHover={setActiveLayer} onSelect={select} />
-            </div>
-            <div className="hero-par-photo absolute bottom-[7%] left-0 z-20 hidden w-[210px] lg:block xl:w-[236px]">
+          {/* Desktops: the photo and the stack side by side, never overlapping (the scene
+              zooms out to fit its narrower box). Phones show the photo at the top instead. */}
+          <div className="relative h-[340px] sm:h-[420px] lg:flex lg:h-[520px] lg:items-center lg:gap-5 xl:gap-7">
+            <div className="hero-par-photo relative hidden w-[172px] shrink-0 lg:block xl:w-[212px]">
               <PhotoCard />
+            </div>
+            <div className="hero-par-visual relative h-full w-full lg:w-auto lg:min-w-0 lg:flex-1">
+              <HeroVisual active={activeLayer} onHover={setActiveLayer} onSelect={select} />
             </div>
           </div>
           <StackLegend active={activeLayer} onHover={setActiveLayer} onSelect={select} />
@@ -100,7 +101,7 @@ export function Hero() {
 
 /**
  * The portrait, so visitors see who they're reading about on the first screen.
- * Desktop: a framed photo standing in front of the 3D stack. Phones and tablets: a smaller
+ * Desktop: a framed photo beside the 3D stack (never over it). Phones and tablets: a smaller
  * card beside the status line. It swings in (CSS .photo-in, transform only, so it's painted
  * at once), catches one sweep of light (.photo-sweep), floats (desktop) and leans towards
  * the pointer or the phone's tilt (<Tilt>). Both copies are in the pre-rendered HTML and
@@ -125,9 +126,9 @@ function PhotoCard({ compact = false, className = "" }: { compact?: boolean; cla
               className={`block aspect-[4/5] w-full object-cover ${compact ? "rounded-[0.55rem]" : "rounded-xl"}`}
             />
             {!compact && (
-              <figcaption className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-2.5 text-[0.8rem] leading-tight text-steel-400">
-                <span className="text-steel-100">{profile.name}</span>
-                <span>Ahmedabad, India</span>
+              <figcaption className="px-1 pb-0.5 pt-2.5 leading-tight">
+                <span className="block text-[0.85rem] font-medium text-steel-100">{profile.name}</span>
+                <span className="mt-1 block text-[0.75rem] text-steel-400">Ahmedabad, India</span>
               </figcaption>
             )}
           </figure>

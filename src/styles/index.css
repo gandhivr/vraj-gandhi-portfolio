@@ -358,10 +358,11 @@
   }
 }
 
-/* Desktop hero depth on scroll: as you scroll away, the text lifts, the photo comes towards
-   you and turns, and the 3D stack sinks back. Runs on the browser's scroll timeline (no
-   JavaScript); at the top of the page nothing is moved. Phones scroll through a taller
-   hero, so they keep it still. */
+/* Desktop hero depth on scroll: as you scroll away, the text lifts, the photo rises and
+   turns towards the text, and the 3D stack sinks back. The photo stays in its own column
+   (no sideways or forward movement), so it never covers the stack. Runs on the browser's
+   scroll timeline (no JavaScript); at the top of the page nothing is moved. Phones scroll
+   through a taller hero, so they keep it still. */
 @keyframes hero-text-out {
   to {
     transform: translate3d(0, -56px, 0);
@@ -369,7 +370,7 @@
 }
 @keyframes hero-photo-out {
   to {
-    transform: perspective(1200px) translate3d(-12px, -110px, 70px) rotateY(14deg) rotateX(-6deg);
+    transform: perspective(1200px) translate3d(0, -70px, 0) rotateY(10deg);
   }
 }
 @keyframes hero-visual-out {
