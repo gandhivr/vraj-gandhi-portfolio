@@ -145,6 +145,16 @@ nav a{white-space:nowrap}
 .sk li p{font:500 clamp(20px,2.2vw,30px)/1.4 var(--f);letter-spacing:-.04em}
 .sk span{white-space:nowrap}
 
+/* Play */
+#play{background:var(--blue);color:#fff;padding-block:clamp(70px,8vw,110px)}
+#play h2{text-align:center}
+#play .slot{height:min(54svh,480px)}
+#pf{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+#pb[hidden]{display:none}
+#pf label{font-weight:600}
+#pf input{width:min(100%,300px);min-height:52px;padding:0 18px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 19px Onest,sans-serif;box-shadow:0 6px 0 rgb(23 21 31/.28)}
+@media(max-width:700px){#play .slot{height:300px}#pf .btn{padding:0 20px}}
+
 /* Experience */
 #journey{background:var(--night);color:#fff}
 .jr{display:grid;gap:40px}
@@ -153,7 +163,7 @@ nav a{white-space:nowrap}
 @media(max-width:899px){.jr .slot{order:-1}}
 .jr h2{margin-bottom:40px}
 .big2{display:grid;gap:18px;margin-bottom:56px}
-.big2 article{background:#fff;color:var(--ink);border-radius:26px;padding:clamp(22px,2.6vw,34px)}
+.big2 article{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--e);background:#fff;color:var(--ink);border-radius:26px;padding:clamp(22px,2.6vw,34px)}
 .big2 article+article{background:var(--sun)}
 .big2 h3{font-size:clamp(20px,2vw,27px);line-height:1.18;margin:4px 0 12px}
 .when{font-weight:600;font-size:16px}
@@ -164,7 +174,8 @@ nav a{white-space:nowrap}
 /* Certificates */
 #certs{background:var(--night);color:#fff;padding-inline:0;padding-top:0}
 .ch{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;padding-inline:max(5vw,18px);max-width:1360px;margin:0 auto 30px}
-.ch div{display:flex;gap:10px}.ch button{width:52px;height:52px;border-radius:16px;border:0;background:#fff;color:var(--ink);font-size:22px;box-shadow:0 5px 0 #8d87c9}
+.ch .bt{display:flex;gap:10px}.ch .slot{width:min(100%,340px);height:290px;margin-bottom:-10px}
+@media(max-width:820px){.ch .slot{order:-1;width:100%;height:270px}}.ch button{width:52px;height:52px;border-radius:16px;border:0;background:#fff;color:var(--ink);font-size:22px;box-shadow:0 5px 0 #8d87c9}
 .ch button:active{transform:translateY(5px);box-shadow:none}
 #cl{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(5vw,18px) 34px;scrollbar-width:none}
 #cl::-webkit-scrollbar{display:none}
@@ -176,6 +187,7 @@ nav a{white-space:nowrap}
 /* GitHub */
 #code{background:#fff}
 .gh{display:grid;gap:44px}@media(min-width:900px){.gh{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:70px}.gh .hd{position:sticky;top:16svh;align-self:start}}
+.gh .hd .slot{height:min(36svh,320px);margin-top:34px}@media(max-width:899px){.gh .hd .slot{height:270px}}
 .gh .hd p{margin:18px 0 26px;max-width:36ch}
 .gh li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:22px 0;border-top:2px solid var(--ink);text-decoration:none;transition:padding .35s var(--e),background .2s,color .2s}
 .gh li a:hover{background:var(--blue);color:#fff;padding-inline:20px}
@@ -264,6 +276,15 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
   </div>
 </section>
 
+<section id="play" class="band">
+  <div class="wrap">
+    <h2 class="over">Your name, built in beads.</h2>
+    <div class="slot" data-shape="t:HELLO" id="toy"></div>
+    <form class="over" id="pf"><label for="pn">Type your name</label><input id="pn" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done">
+      <div class="btns" id="pb"><button class="btn w" type="button" data-do="drop">Drop</button><button class="btn w" type="button" data-do="burst">Burst</button><button class="btn w" type="button" data-do="spin">Spin</button></div></form>
+  </div>
+</section>
+
 <section id="journey" class="band">
   <div class="wrap jr">
     <div class="over">
@@ -280,13 +301,13 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
 </section>
 
 <section id="certs" class="band">
-  <div class="ch over"><h2>Certificates</h2><div><button type="button" id="cp" aria-label="Previous certificate">←</button><button type="button" id="cn" aria-label="Next certificate">→</button></div></div>
+  <div class="ch"><h2 class="over">Certificates</h2><div class="slot" data-shape="grad"></div><div class="over bt"><button type="button" id="cp" aria-label="Previous certificate">←</button><button type="button" id="cn" aria-label="Next certificate">→</button></div></div>
   <ul id="cl" class="over" tabindex="0" aria-label="Certificates"></ul>
 </section>
 
 <section id="code" class="band">
   <div class="wrap gh over">
-    <div class="hd"><h2>Code on GitHub</h2><p>Seven public repositories worth opening first.</p><a class="btn" href="https://github.com/gandhivr">github.com/gandhivr</a></div>
+    <div class="hd"><h2>Code on GitHub</h2><p>Seven public repositories worth opening first.</p><a class="btn" href="https://github.com/gandhivr">github.com/gandhivr</a><div class="slot" data-shape="branch"></div></div>
     <ul id="gh"></ul>
   </div>
 </section>
@@ -434,6 +455,12 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
   const me = $('#me'), pic = me.parentElement;
   if (!calm) pic.addEventListener('pointermove', e => { const r = pic.getBoundingClientRect(); me.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 26 + 'deg'); me.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 20 + 'deg'); });
 
+  /* cards lean towards the cursor */
+  if (!calm) document.querySelectorAll('.big2 article').forEach(c => {
+    c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 12 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 12 + 'deg'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  });
+
   const secs = [['contact', '#contact'], ['journey', '#journey'], ['skills', '#skills'], ['work', '#work'], ['about', '#about'], ['top', '#top']].map(([n, s]) => [document.querySelector(`nav a[href="#${n}"]`), $(s)]);
   const shots = [...document.querySelectorAll('.shot')];
   const onScroll = () => {
@@ -489,26 +516,44 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
     /* ---------- Shapes: unpacked on first use ---------- */
     const C = { ink: '#1b1930', white: '#fff8ea', blue: '#2a55ff', sun: '#ffc21f', coral: '#ff5a3c' };
     const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), raw = {}, cache = {};
-    const num = (s, i) => { const c = s.charCodeAt(i); return c - 40 - (c > 92 ? 1 : 0); };
-    const make = n => { if (cache[n]) return cache[n]; const r = raw[n]; if (!r) return null;
+    const num = (s, i) => { if (typeof s !== 'string') return s[i]; const c = s.charCodeAt(i); return c - 40 - (c > 92 ? 1 : 0); };
+    /* any word, three beads deep: drawn small on a 2D canvas, one bead per filled pixel */
+    const toy = document.getElementById('toy'), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const word = n => { const b = toy.getBoundingClientRect(), q = min(b.width, b.height) || 1, asp = b.width / q, font = '800 100px Unbounded,sans-serif', txt = n.slice(2);
+      const lines = asp < 1.7 ? txt.split(' ') : [txt], row = 96; pen.font = font;
+      const wide = max(...lines.map(l => pen.measureText(l).width), 60), ex = 1.95 * asp * .97, ey = 1.5 * b.height / q, k = min(2 * ex / wide, 2 * ey / (row * lines.length)), hx = wide * k / 2, hy = row * lines.length * k / 2;
+      const pal = [C.white, C.sun, '#ff8a6e', '#8fd4ff'], fill = s => { const w = Math.ceil(2 * hx / s), h = Math.ceil(2 * hy / s), f = k / s; pen.canvas.width = w; pen.canvas.height = h; pen.setTransform(f, 0, 0, f, 0, 0); pen.font = font; pen.textBaseline = 'middle'; let c = 0;
+        lines.forEach((l, y) => { const x0 = (wide - pen.measureText(l).width) / 2; pen.fillText(l, x0, (y + .54) * row); });
+        const px = pen.getImageData(0, 0, w, h).data, at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[(y * w + x) * 4 + 3] > 120, o = [];
+        for (let y = 0; y < h; y++) { const L = min(lines.length - 1, Math.floor(y * s / k / row)), l = [...lines[L]], x0 = (wide - pen.measureText(lines[L]).width) / 2, ends = l.map((_, i) => (x0 + pen.measureText(l.slice(0, i + 1).join('')).width) * f), base = lines.slice(0, L).join('').length;
+          for (let x = 0; x < w; x++) if (at(x, y)) { c = ends.findIndex(e => x < e); o.push([x - w / 2, h / 2 - y - 1, ((c < 0 ? l.length - 1 : c) + base) % 4, at(x, y - 1) ? 3 : 8]); } }
+        return o; };
+      let s = .055, o = fill(s); for (let i = 0; i < 9 && (o.length * 3 > 4250 || (o.length * 3 < 3700 && s > .03)); i++) { s *= max(.6, sqrt(o.length * 3 / 4050)); o = fill(s); }
+      if (!o.length || o.length * 3 > N) return null;
+      const r = { s, m: 0, n: o.length * 3, pal, w: max(1, hx / 1.6), x: [], y: [], z: [], c: [], a: [], l: [] };
+      o.forEach(([x, y, c, top]) => [1, 0, -1].forEach(z => { r.x.push(x); r.y.push(y); r.z.push(z - .5); r.c.push(c); r.a.push([4, 6, 9][z + 1]); r.l.push(z > 0 ? 8 : top); }));
+      return r; };
+
+    const make = n => { if (cache[n]) return cache[n]; const r = n.startsWith('t:') ? word(n) : raw[n]; if (!r) return null;
       const o = Array.from({ length: r.n }, (_, i) => [(num(r.y, i) - r.m) * r.s + (rnd() - .5) * .5, i]).sort((a, b) => a[0] - b[0]);
-      const T = new Float32Array(N * F), pal = r.pal.map(c => rgb(c === 'eye' ? '#ffe04a' : c)), eyeC = r.pal.indexOf('eye'), dust = [C.sun, C.coral, C.white, C.blue].map(rgb), eye = [], spare = N - r.n;
+      const T = new Float32Array(N * F), pal = r.pal.map(c => rgb(c === 'eye' ? '#ffe04a' : c)), eyeC = r.pal.indexOf('eye'), dust = [C.sun, C.coral, C.white, C.blue].map(rgb), eye = [], arm = [], spare = N - r.n;
       let q = 0;
       /* spare beads are spread through the order, so every bead travels a short way */
       for (let i = 0; i < N; i++) { const j = i * F;
         if (q < r.n && (i - q >= spare || (i + 1) * r.n / N > q)) { const k = o[q++][1], c = num(r.c, k); if (c === eyeC) eye.push(i);
-          T[j] = (num(r.x, k) - r.m + .5) * r.s; T[j + 1] = (num(r.y, k) - r.m + .5) * r.s; T[j + 2] = (num(r.z, k) - r.m + .5) * r.s; T[j + 3] = r.s * .57; T.set(pal[c], j + 4); T[j + 7] = num(r.a, k) / 9; T[j + 8] = num(r.l, k) / 8; }
-        else { const a = rnd() * PI * 2, d = 1.75 + rnd() * .65; T[j] = cos(a) * d; T[j + 1] = (rnd() - .5) * 3.2; T[j + 2] = sin(a) * d; T[j + 3] = n !== 'ring' && rnd() < .35 ? r.s * (.25 + rnd() * .3) : 0; T.set(dust[i % 4], j + 4); T[j + 7] = T[j + 8] = 1; }
+          T[j] = (num(r.x, k) - r.m + .5) * r.s; T[j + 1] = (num(r.y, k) - r.m + .5) * r.s; T[j + 2] = (num(r.z, k) - r.m + .5) * r.s; T[j + 3] = r.s * .57; T.set(pal[c], j + 4); T[j + 7] = num(r.a, k) / 9; T[j + 8] = num(r.l, k) / 8;
+          if (n === 'robot') { const x = T[j] - .88, y = T[j + 1] + .75, h = min(1, max(0, (x * .57 + y * .59) / .673)); if (Math.hypot(x - .57 * h, y - .59 * h) < .27) arm.push([j, x, y]); } }
+        else { const a = rnd() * PI * 2, d = 1.75 + rnd() * .65; T[j] = cos(a) * d * (r.w || 1); T[j + 1] = (rnd() - .5) * 3.2; T[j + 2] = sin(a) * d; T[j + 3] = n !== 'ring' && rnd() < .35 ? r.s * (.25 + rnd() * .3) : 0; T.set(dust[i % 4], j + 4); T[j + 7] = T[j + 8] = 1; }
       }
-      return cache[n] = { T, eye }; };
+      const made = { T, eye, arm }; if (!r.w) cache[n] = made; return made; };
     const load = f => fetch(BASE + f).then(r => r.json()).then(o => { Object.assign(raw, o); if (calm) step(0); }).catch(() => {});
 
     /* ---------- Bead state ---------- */
     const slots = [...document.querySelectorAll('.slot')];
-    const view = { robot: [-.22, 0], ring: [0, 0], leaf: [-.45, -.12], car: [-.62, .1], coin: [-.42, 0], mic: [-.25, -.24], watch: [-.38, 0], boxes: [-.55, .12], code: [-.35, 0], rocket: [.35, -.32] };
+    const view = { robot: [-.22, 0], ring: [0, 0], leaf: [-.45, -.12], car: [-.62, .1], coin: [-.42, 0], mic: [-.25, -.24], watch: [-.38, 0], boxes: [-.55, .12], code: [-.35, 0], rocket: [.35, -.32], grad: [0, 0], branch: [-.4, 0] };
     const v = new Float32Array(N * 3), delay = new Float32Array(N), moved = new Uint8Array(N);
-    let cur = null, from = null, name = '', slot = null, since = 9, still = false, off = { x: 0, y: 0, s: 0 }, last = null;
-    const morph = n => { if (n === name) return; const m = make(n); if (!m) return; from = cur; cur = m; name = n; since = 0; still = false;
+    let fall = 0, waveAt = 0, cur = null, from = null, name = '', slot = null, since = 9, still = false, off = { x: 0, y: 0, s: 0 }, last = null;
+    const morph = n => { if (n === name) return; const m = make(n); if (!m) return; fall = 0; waveAt = t + 1.4; from = cur; cur = m; name = n; since = 0; still = false;
       for (let i = 0; i < N; i++) { delay[i] = rnd() * .2 + i / N * .25; moved[i] = 0; }
       if (!from || calm) { D.set(cur.T); moved.fill(1); if (!calm) for (let i = 0; i < N * F; i += F) for (let k = 0; k < 3; k++) D[i + k] = D[i + k] * 1.7 + (rnd() - .5) * 2.4; } };
     const burst = () => { still = false; since = 0; for (let i = 0, j = 0; i < N * F; i += F, j += 3) { const a = 5 + rnd() * 6; v[j] += D[i] * a + (rnd() - .5) * 5; v[j + 1] += D[i + 1] * a + rnd() * 4; v[j + 2] += D[i + 2] * a + (rnd() - .5) * 5; } };
@@ -529,9 +574,18 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
     names.forEach((a, i) => { ['pointerenter', 'focus'].forEach(t => a.addEventListener(t, () => { held = true; auto = i; pick(a); })); ['pointerleave', 'blur'].forEach(t => a.addEventListener(t, () => held = false)); });
     if (!calm) setInterval(() => { if (slot === peek && !held && !document.hidden) { auto = (auto + 1) % names.length; pick(names[auto]); } }, 2800);
 
+    /* play area: the word follows the input; buttons throw the beads around */
+    const pn = document.getElementById('pn'), pf = document.getElementById('pf'); let typing = 0;
+    const write = () => { const w = pn.value.trim().replace(/\s+/g, ' ').toUpperCase() || 'HELLO'; toy.dataset.shape = 't:' + w; if (calm) step(0); };
+    pn.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(write, 260); });
+    pf.addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); write(); pn.blur(); });
+    if (calm) document.getElementById('pb').hidden = true;
+    const acts = { burst, spin: () => { yawV = 15; }, drop: () => { fall = 2.3; still = false; for (let i = 0; i < N * 3; i++) v[i] += (rnd() - .5) * 2.4; } };
+    pf.addEventListener('click', e => { const a = e.target.closest('[data-do]'); if (a && slot === toy) acts[a.dataset.do](); });
+
     let pr = min(devicePixelRatio || 1, 1.5), W, H;
     const size = () => { W = innerWidth; H = cv.clientHeight || innerHeight; cv.width = W * pr; cv.height = H * pr; gl.viewport(0, 0, cv.width, cv.height); }; size();
-    addEventListener('resize', () => { size(); if (calm) step(0); });
+    addEventListener('resize', () => { const w = W; size(); if (w !== W && name.startsWith('t:')) name = ''; if (calm) step(0); });
 
     /* ---------- Frame ---------- */
     const EL = Math.atan(1.7 / 13), ce = cos(EL), se = sin(EL), R = new Float32Array(9);
@@ -550,7 +604,7 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
       morph(slot.dataset.shape);
       if (!cur || q.y < -q.s * .75 || q.y > H + q.s * .75) { if (!empty) { gl.clear(gl.COLOR_BUFFER_BIT); empty = true; } return; } empty = false;
 
-      const [by, bz] = view[name], bot = name === 'robot', e = 1 - exp(-dt * 5), mv = calm ? 0 : 1;
+      const [by, bz] = view[name] || [-.2, 0], bot = name === 'robot', e = 1 - exp(-dt * 5), mv = calm ? 0 : 1;
       const tx = ptr.in ? max(-1, min(1, (ptr.x - q.x) / W * 1.7)) : sin(t * .7) * .35, ty = ptr.in ? max(-1, min(1, (ptr.y - q.y) / H * 1.6)) : sin(t * .5) * .15;
       lookX += (tx - lookX) * e; lookY += (ty - lookY) * e;
       if (!drag) { yawD += yawV * dt; yawV *= exp(-dt * 2.5); yawD += (Math.round(yawD / (PI * 2)) * PI * 2 - yawD) * (1 - exp(-dt * 1.4)); }
@@ -562,10 +616,17 @@ dialog[open]{animation:pop .5s var(--e)}@keyframes pop{from{transform:perspectiv
       let push = ptr.in && t - ptr.t < .45 && !calm && !drag, ox, oy, oz, dx, dy, dz;
       if (push) { const a = (ptr.x - q.x) * 2 / K, b = (q.y - ptr.y) * 2 / K, l = sqrt(a * a + b * b + 1), w = [a / l, b / l, -1 / l], o = [0, -ty0, -tz0];
         [dx, dy, dz] = [0, 1, 2].map(c => m[c] * w[0] + m[c + 3] * w[1] + m[c + 6] * w[2]); [ox, oy, oz] = [0, 1, 2].map(c => m[c] * o[0] + m[c + 3] * o[1] + m[c + 6] * o[2]);
-        const h = ox * dx + oy * dy + oz * dz; push = ox * ox + oy * oy + oz * oz - h * h < 9; }
+        const h = ox * dx + oy * dy + oz * dz; push = !fall && ox * ox + oy * oy + oz * oz - h * h < (view[name] ? 9 : 40); }
       if (push) still = false;
       let dirty = calm || !still;
-      if (!calm && !still) {
+      if (bot && !calm) { /* a friendly wave: turn the arm's beads about the shoulder */
+        const w = t - waveAt; if (w > 9) waveAt = t;
+        if (w > 0 && (w < 2.6 || step.up)) { const on = w < 2.6, a = on ? sin(w / 2.6 * PI) * (-.24 + .27 * sin(w * 10)) : 0, c = cos(a), s = sin(a); step.up = on;
+          for (const [j, x, y] of cur.arm) { cur.T[j] = .88 + x * c - y * s; cur.T[j + 1] = -.75 + x * s + y * c; if (still) { D[j] = cur.T[j]; D[j + 1] = cur.T[j + 1]; } } dirty = true; } }
+      if (fall > 0) { fall -= dt; if (fall <= 0) { fall = 0; since = 0; }
+        for (let j = 0, d = 0; d < N * F; j += 3, d += F) { v[j + 1] -= 13 * dt; for (let k = 0; k < 3; k++) D[d + k] += v[j + k] * dt;
+          if (D[d + 1] < -1.86 && v[j + 1] < 0) { D[d + 1] = -1.86; v[j + 1] *= -.4 - rnd() * .15; v[j] *= .72; v[j + 2] *= .72; } }
+      } else if (!calm && !still) {
         const damp = exp(-dt * 8.5), k = 75 * dt, rate = 1 - exp(-dt * 7); let energy = 0;
         for (let i = 0, j = 0, d = 0; i < N; i++, j += 3, d += F) {
           if (!moved[i] && since > delay[i]) { moved[i] = 1; v[j] += -D[d + 2] * 5 + (rnd() - .5) * 9; v[j + 1] += (rnd() - .5) * 9; v[j + 2] += D[d] * 5 + (rnd() - .5) * 9; }

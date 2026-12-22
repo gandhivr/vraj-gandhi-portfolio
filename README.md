@@ -38,6 +38,7 @@ Everything is in `landing/index.html`.
 | Figures such as CGPI and hackathon count | `<dl class="nums">`, and the CGPI in `#journey` |
 | Page colours | `:root` at the top; each project's `g` (ground) and `t` (text) |
 | 3D sculptures | `const S` in `scripts/build-beads.mjs`, then run `node scripts/build-beads.mjs` |
+| "Your name, built in beads" play area | `<section id="play">` and `const word` in `landing/index.html` |
 
 Certificates go in `public/certificates/`, screenshots in `public/projects/`. To update the resume, replace `public/resume/Vraj_Gandhi_Resume.pdf` and keep the file name.
 

@@ -10,6 +10,8 @@ const ball = (cx, cy, cz, r) => (x, y, z) => hypot(x - cx, y - cy, z - cz) - r;
 const cap = (a, b, r, r2 = r) => { const d = b.map((v, i) => v - a[i]), l = d[0] ** 2 + d[1] ** 2 + d[2] ** 2; return (x, y, z) => { const px = x - a[0], py = y - a[1], pz = z - a[2], t = min(1, max(0, (px * d[0] + py * d[1] + pz * d[2]) / l)); return hypot(px - d[0] * t, py - d[1] * t, pz - d[2] * t) - (r + (r2 - r) * t); }; };
 const disc = (ax, cx, cy, cz, r, h) => (x, y, z) => { const p = [x - cx, y - cy, z - cz], a = p.splice(ax, 1)[0]; return max(hypot(...p) - r, abs(a) - h); };
 const torus = (cx, cy, cz, R, r) => (x, y, z) => hypot(hypot(x - cx, y - cy) - R, z - cz) - r;
+/* turn a part by `yaw`, then lean its top towards the viewer by `a` */
+const tip = (f, a, yaw) => (x, y, z) => { const v = y * cos(a) + z * sin(a), w = z * cos(a) - y * sin(a); return f(x * cos(yaw) - w * sin(yaw), v, x * sin(yaw) + w * cos(yaw)); };
 const line = (pts, z, r) => pts.slice(1).map((p, i) => cap([...pts[i], z], [...p, z], r));
 const C = { ink: '#1b1930', white: '#fff8ea', blue: '#2a55ff', sun: '#ffc21f', coral: '#ff5a3c', green: '#23a455', lime: '#a4e06a', gold: '#ffb400', sky: '#6cc4ff', rust: '#9a4a1c', kraft: '#d99a52', pink: '#ff8fb3', teal: '#14b8a0' };
 const S = {
@@ -52,11 +54,17 @@ const S = {
     [(x, y, z) => { const u = (y + .85) / 2.55; if (u < 0 || u > 1) return 1; return hypot(x, z) - .62 * (u < .45 ? .8 + .2 * sin(u / .45 * PI / 2) : sqrt(max(0, 1 - ((u - .45) / .55) ** 2.2))); }, (x, y) => y > .95 ? C.coral : y < -.68 ? C.ink : C.white],
     [torus(0, .42, .5, .25, .1), C.sun], [disc(2, 0, .42, .5, .2, .09), C.sky],
     ...[0, 1, 2, 3].map(i => { const a = i * PI / 2 + PI / 4, X = cos(a), Z = sin(a); return [(x, y, z) => { const r = x * X + z * Z, s = -x * Z + z * X; return max(abs(s) - .09, r - 1.12, .4 - r, y - (.12 - (r - .4) * 1.1), -.95 - (r - .4) * .35 - y); }, C.coral]; }),
-    [cap([0, -1, 0], [0, -1.6, 0], .34, .06), (x, y) => y > -1.25 ? C.sun : C.coral]]
+    [cap([0, -1, 0], [0, -1.6, 0], .34, .06), (x, y) => y > -1.25 ? C.sun : C.coral]],
+  /* graduation cap, tipped towards the viewer so the board shows */
+  grad: () => [[box(0, .42, 0, 1.3, .1, 1.3, .04), C.blue], [disc(1, 0, -.12, 0, .8, .5), C.white], [disc(1, 0, -.5, 0, .84, .14), C.coral],
+    [ball(0, .56, 0, .15), C.sun], [cap([0, .57, 0], [1.24, .57, 1.24], .06), C.sun], [cap([1.33, .5, 1.33], [1.33, -.3, 1.33], .07), C.sun], [cap([1.33, -.35, 1.33], [1.33, -.75, 1.33], .11, .17), C.sun]]
+    .map(([f, c]) => [tip(f, .55, -.62), c]),
+  branch: () => [...line([[-.7, -1.6], [-.7, 1.6]], 0, .13).map(f => [f, C.blue]), ...line([[-.7, -1], [.75, -.3], [.75, .5], [-.7, 1.1]], 0, .13).map(f => [f, C.coral]),
+    ...[[-.7, -1.5], [-.7, -.05], [-.7, 1.5]].map(([x, y]) => [ball(x, y, 0, .34), C.blue]), ...[[.75, -.3], [.75, .5]].map(([x, y]) => [ball(x, y, 0, .34), C.coral])]
 };
 
 /* Resting yaw and roll of each sculpture. Keep in step with `view` in landing/index.html. */
-const VIEW = { robot: [-.22, 0], ring: [0, 0], leaf: [-.45, -.12], car: [-.62, .1], coin: [-.42, 0], mic: [-.25, -.24], watch: [-.38, 0], boxes: [-.55, .12], code: [-.35, 0], rocket: [.35, -.32] };
+const VIEW = { robot: [-.22, 0], ring: [0, 0], leaf: [-.45, -.12], car: [-.62, .1], coin: [-.42, 0], mic: [-.25, -.24], watch: [-.38, 0], boxes: [-.55, .12], code: [-.35, 0], rocket: [.35, -.32], grad: [0, 0], branch: [-.4, 0] };
 const COUNT = 4300, LIGHT = [-4, 7, 7].map(v => v / Math.hypot(4, 7, 7)), LIM = 2;
 
 const dirs = Array.from({ length: 40 }, (_, i) => { const y = 1 - (i + .5) / 20, r = sqrt(1 - y * y), a = i * 2.39996; return [cos(a) * r, y, sin(a) * r]; });
