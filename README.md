@@ -2,7 +2,7 @@
 
 A robot made of thousands of glossy beads follows the pointer, then breaks apart and rebuilds as an object from each project as you scroll.
 
-One static page: HTML, CSS and plain JavaScript with [three.js](https://threejs.org) and [Lenis](https://github.com/darkroomengineering/lenis), both included in `public/vendor/`. There is no build step and nothing to install.
+One static page: HTML, CSS and plain JavaScript with a small WebGL2 renderer of its own and no libraries. Vercel has nothing to build. Sculptures and their shadows are calculated ahead of time into `public/beads/`, so the page never freezes while loading.
 
 ## Run it locally
 
@@ -21,7 +21,7 @@ Everything is in `public/index.html`.
 | About, experience, contact | the HTML sections `#about`, `#journey`, `#contact` |
 | Figures such as CGPI and hackathon count | `<dl class="nums">`, and the CGPI in `#journey` |
 | Page colours | `:root` at the top; each project's `g` (ground) and `t` (text) |
-| 3D sculptures | `const S`; each one is a list of `[shape, colour]` parts |
+| 3D sculptures | `const S` in `scripts/build-beads.mjs`, then run `node scripts/build-beads.mjs` |
 
 Certificates go in `public/certificates/`, screenshots in `public/projects/`. To update the resume, replace `public/resume/Vraj_Gandhi_Resume.pdf` and keep the file name.
 
