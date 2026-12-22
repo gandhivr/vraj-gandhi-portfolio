@@ -295,7 +295,7 @@ export const projects: Project[] = [
     tagline: "ProStock, a role-based inventory and ordering platform in PHP and MySQL.",
     summary:
       "Admins, suppliers and buyers in one system: suppliers manage products and stock, buyers order through a cart and checkout, and admins get analytics, low-stock alerts and exportable reports. I built the Admin and Supplier modules.",
-    status: { label: "Source on GitHub", tone: "source" },
+    status: { label: "Live", tone: "live" },
     stage: "completed",
     context: "Team project",
     role: "Full-stack module developer (Admin & Supplier management)",
@@ -308,6 +308,7 @@ export const projects: Project[] = [
     ],
     tags: ["PHP", "MySQL", "JavaScript", "Chart.js"],
     links: {
+      live: "https://prostock.free.nf/",
       github: "https://github.com/gandhivr/Inventory-Management-V1",
     },
     dataModel: {
@@ -388,8 +389,8 @@ export const projects: Project[] = [
         },
       ],
       gallery: [],
-      future: ["Redeploy the live demo, since the InfinityFree site is currently offline.", "Generate PDF reports on the server instead of through the browser's print dialog."],
-      sources: [{ label: "GitHub repository: Inventory-Management-V1", href: "https://github.com/gandhivr/Inventory-Management-V1" }],
+      future: ["Generate PDF reports on the server instead of through the browser's print dialog."],
+      sources: [{ label: "Live app: prostock.free.nf", href: "https://prostock.free.nf/" }, { label: "GitHub repository: Inventory-Management-V1", href: "https://github.com/gandhivr/Inventory-Management-V1" }],
     },
   },
 
