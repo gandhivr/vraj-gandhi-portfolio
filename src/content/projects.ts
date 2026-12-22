@@ -309,7 +309,7 @@ export const projects: Project[] = [
     tags: ["PHP", "MySQL", "JavaScript", "Chart.js"],
     links: {
       live: "https://prostock.free.nf/",
-      github: "https://github.com/gandhivr/Inventory-Management-V1",
+      repoNote: "Source code is private",
     },
     dataModel: {
       title: "MySQL schema · 8 tables",
@@ -390,7 +390,7 @@ export const projects: Project[] = [
       ],
       gallery: [],
       future: ["Generate PDF reports on the server instead of through the browser's print dialog."],
-      sources: [{ label: "Live app: prostock.free.nf", href: "https://prostock.free.nf/" }, { label: "GitHub repository: Inventory-Management-V1", href: "https://github.com/gandhivr/Inventory-Management-V1" }],
+      sources: [{ label: "Live app: prostock.free.nf", href: "https://prostock.free.nf/" }],
     },
   },
 

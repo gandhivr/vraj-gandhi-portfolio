@@ -21,12 +21,6 @@ export const featuredRepos: FeaturedRepo[] = [
     tags: ["React", "Express", "FastAPI", "scikit-learn", "MongoDB"],
   },
   {
-    repo: "Inventory-Management-V1",
-    description:
-      "ProStock: role-based inventory and ordering in PHP and MySQL with transactional checkout, Chart.js analytics and CSV/Excel/PDF reports.",
-    tags: ["PHP", "MySQL", "PDO", "Chart.js"],
-  },
-  {
     repo: "conference-management-tool",
     description:
       "Conference submissions and reviews: React with an Express + MongoDB API, Cloudinary uploads, Razorpay payments and a schema-validated Gemini paper classifier.",

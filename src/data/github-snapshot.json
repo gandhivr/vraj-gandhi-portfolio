@@ -3,7 +3,7 @@
   "user": {
     "login": "gandhivr",
     "html_url": "https://github.com/gandhivr",
-    "public_repos": 20,
+    "public_repos": 19,
     "followers": 0,
     "created_at": "2024-10-02T06:43:12Z"
   },
@@ -53,18 +53,6 @@
       "forks_count": 0,
       "pushed_at": "2026-08-18T20:19:33Z",
       "size": 116,
-      "fork": false,
-      "homepage": null
-    },
-    {
-      "name": "Inventory-Management-V1",
-      "html_url": "https://github.com/gandhivr/Inventory-Management-V1",
-      "description": null,
-      "language": "PHP",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-08-18T20:10:19Z",
-      "size": 728,
       "fork": false,
       "homepage": null
     },
