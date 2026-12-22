@@ -27,6 +27,11 @@ Certificates go in `public/certificates/`, screenshots in `public/projects/`. To
 
 ## Deploy
 
-Vercel serves the `public/` folder; `vercel.json` holds all the settings. Pushing to `main` updates the live site, and every other branch gets a preview link. Old `/work/<project>` links redirect to the matching project on the page.
+Vercel serves the `public/` folder; `vercel.json` holds all the settings.
+
+- **From GitHub:** connect this repository once in Vercel under Project → Settings → Git. After that, pushing to `main` updates the live site and every other branch gets a preview link.
+- **From a computer:** `npx vercel@latest link --project vraj-gandhi-portfolio`, then `npx vercel@latest deploy --prod`.
+
+Old `/work/<project>` links redirect to the matching project on the page.
 
 The previous React version is in the Git history at commit `35336c4`.
