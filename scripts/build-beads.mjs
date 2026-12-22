@@ -55,7 +55,7 @@ const S = {
     [cap([0, -1, 0], [0, -1.6, 0], .34, .06), (x, y) => y > -1.25 ? C.sun : C.coral]]
 };
 
-/* Resting yaw and roll of each sculpture. Keep in step with `view` in public/index.html. */
+/* Resting yaw and roll of each sculpture. Keep in step with `view` in landing/index.html. */
 const VIEW = { robot: [-.22, 0], ring: [0, 0], leaf: [-.45, -.12], car: [-.62, .1], coin: [-.42, 0], mic: [-.25, -.24], watch: [-.38, 0], boxes: [-.55, .12], code: [-.35, 0], rocket: [.35, -.32] };
 const COUNT = 4300, LIGHT = [-4, 7, 7].map(v => v / Math.hypot(4, 7, 7)), LIM = 2;
 

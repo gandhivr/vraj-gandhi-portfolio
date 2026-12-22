@@ -2,17 +2,33 @@
 
 A robot made of thousands of glossy beads follows the pointer, then breaks apart and rebuilds as an object from each project as you scroll.
 
-One static page: HTML, CSS and plain JavaScript with a small WebGL2 renderer of its own and no libraries. Vercel has nothing to build. Sculptures and their shadows are calculated ahead of time into `public/beads/`, so the page never freezes while loading.
+The site has two parts:
+
+| Address | What it is | Source |
+| --- | --- | --- |
+| `/` | 3D landing page, the first thing visitors see | `landing/index.html` |
+| `/professional` | Professional portfolio | React app in `src/` |
+| `/work/<project>` | Case studies | `src/content/projects.ts` |
+
+The 3D page is plain HTML, CSS and JavaScript with a small WebGL2 renderer of its own and no libraries. Its sculptures and shadows are calculated ahead of time into `public/beads/`, so it never freezes while loading.
 
 ## Run it locally
 
 ```bash
-npx serve public
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
 ```
 
-## Edit it
+## Edit the professional portfolio
 
-Everything is in `public/index.html`.
+All its content is in `src/content/`. See [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md).
+
+## Edit the 3D page
+
+Both parts keep their own text, so change a fact (CGPI, a new project) in both places.
+
+Everything is in `landing/index.html`.
 
 | To change | Look for |
 | --- | --- |
@@ -27,11 +43,7 @@ Certificates go in `public/certificates/`, screenshots in `public/projects/`. To
 
 ## Deploy
 
-Vercel serves the `public/` folder; `vercel.json` holds all the settings.
+Vercel runs `npm run build` and serves `dist/`; `vercel.json` holds the settings. The contact form needs `VITE_WEB3FORMS_ACCESS_KEY` (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 - **From GitHub:** connect this repository once in Vercel under Project → Settings → Git. After that, pushing to `main` updates the live site and every other branch gets a preview link.
 - **From a computer:** `npx vercel@latest link --project vraj-gandhi-portfolio`, then `npx vercel@latest deploy --prod`.
-
-Old `/work/<project>` links redirect to the matching project on the page.
-
-The previous React version is in the Git history at commit `35336c4`.

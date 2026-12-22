@@ -1,0 +1,11 @@
+# Files the Vercel CLI must not upload. Vercel builds the site itself (npm run build).
+node_modules
+dist
+dist-ssr
+.vercel
+# Secrets: real keys go in Vercel -> Project -> Settings -> Environment Variables, never in the upload.
+.env
+.env.*
+!.env.example
+*.log
+lighthouse-*.json
